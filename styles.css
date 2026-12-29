@@ -1329,14 +1329,16 @@ table.dsa-table td.fixed-cell {
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 14px 16px;
-  display: inline-flex;
+  display: flex;
   justify-content: center;
+  align-items: center;
+  width: 100%;
   max-width: 100%;
-  margin: 12px 0;
+  margin: 12px 0 14px;
   overflow-x: auto;
   box-shadow: var(--shadow-xs);
 }
-.svg-box svg { max-width: 100%; height: auto; }
+.svg-box svg { max-width: 100%; height: auto; display: block; }
 
 /* ---------------- Split Layout (Essay, Code C, Theory) ---------------- */
 .split-layout {
