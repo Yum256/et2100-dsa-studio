@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ET2100 DSA Studio — Ôn luyện Trắc nghiệm, Tự luận &amp; Code C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Bỏ qua menu, vào nội dung chính</a>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">C</div>
+        <div class="brand-text">
+          <h1>ET2100 Studio</h1>
+          <span>CTDL &amp; GT • Ngôn ngữ C</span>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Đóng thanh điều hướng"></button>
+      </div>
+
+      <div class="nav-section-label">Không gian ôn luyện</div>
+      <nav class="nav-list" aria-label="Chế độ ôn luyện">
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">Tổng quan lộ trình</span>
+        </button>
+        <button class="nav-item" data-tab="mcq">
+          <span class="nav-icon" data-icon="mcq"></span>
+          <span class="nav-label">Trắc nghiệm ET2100</span>
+          <span class="nav-pill" id="navMcqCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="essay">
+          <span class="nav-icon" data-icon="essay"></span>
+          <span class="nav-label">Tự luận &amp; Chạy tay</span>
+          <span class="nav-pill" id="navEssayCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="code">
+          <span class="nav-icon" data-icon="code"></span>
+          <span class="nav-label">Luyện Code C</span>
+          <span class="nav-pill" id="navCodeCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="theory">
+          <span class="nav-icon" data-icon="theory"></span>
+          <span class="nav-label">Sổ tay Lý thuyết</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats">
+        <div class="sidebar-stats-head">
+          <span>Tiến độ tổng thể</span>
+          <strong id="sidebarProgressPct">0%</strong>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebarProgressBar">
+          <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="mini-stat-row">
+          <span>Đánh dấu ôn lại</span>
+          <strong id="sidebarBookmarkCount">0</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm" id="themeToggleBtn" aria-pressed="false" title="Chuyển chế độ Sáng/Tối">
+          <span id="themeIcon"></span>
+          <span id="themeLabel">Chế độ tối</span>
+        </button>
+        <button class="btn btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Xóa toàn bộ tiến độ làm bài">
+          <span data-icon="trash"></span>
+          <span>Đặt lại tiến độ</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="openSidebarBtn" aria-label="Mở thanh điều hướng"></button>
+          <div>
+            <h2 id="pageTitle">Tổng quan lộ trình ôn tập</h2>
+            <p id="pageSubtitle">Tổng hợp từ Đề cương + Đề ET2100 (2024.1, 2024.2, 2025.1) + Đề 2020.2, 2016, 2015</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="quick-badges">
+            <span class="chip chip-primary" id="topAccuracyChip">Trắc nghiệm: 0/0</span>
+            <span class="chip chip-teal" id="topMasteryChip">Tự luận &amp; Code: 0/0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- Data & App Modules (classic script order — works via file:// and http://) -->
+  <script src="icons.js"></script>
+  <script src="data/topics.js"></script>
+  <script src="data/theory-part1.js"></script>
+  <script src="data/theory-part2.js"></script>
+  <script src="data/mcq-part1.js"></script>
+  <script src="data/mcq-part2.js"></script>
+  <script src="data/mcq-part3.js"></script>
+  <script src="data/essays.js"></script>
+  <script src="data/code-c.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
