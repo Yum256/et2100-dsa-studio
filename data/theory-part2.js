@@ -3,7 +3,7 @@ window.DSA_THEORY_DEEP = window.DSA_THEORY_DEEP || {};
 
 const SVG_HEAP_ARRAY = `
 <div class="svg-box">
-<svg viewBox="0 0 620 185" width="620" height="185" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 620 185" width="620" height="185" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <text x="150" y="18" font-size="12" font-weight="800" fill="#4338ca" text-anchor="middle">Cây Max-Heap (đánh số 1..6)</text>
   <g stroke="#4338ca" stroke-width="1.8">
     <line x1="150" y1="48" x2="85" y2="96"/><line x1="150" y1="48" x2="215" y2="96"/>
@@ -20,7 +20,7 @@ const SVG_HEAP_ARRAY = `
     <text x="150" y="48">89</text><text x="85" y="96">69</text><text x="215" y="96">78</text>
     <text x="50" y="148">62</text><text x="120" y="148">25</text><text x="180" y="148">76</text>
   </g>
-  <g font-size="10" fill="#64748b" font-family="JetBrains Mono, monospace">
+  <g font-size="10" fill="#64748b" font-family="'Roboto Mono', Consolas, monospace">
     <text x="170" y="45">[1]</text><text x="56" y="94">[2]</text><text x="235" y="94">[3]</text>
     <text x="20" y="148">[4]</text><text x="140" y="148">[5]</text><text x="200" y="148">[6]</text>
   </g>
@@ -36,12 +36,12 @@ const SVG_HEAP_ARRAY = `
     <text x="329" y="66">89</text><text x="377" y="66">69</text><text x="425" y="66">78</text>
     <text x="473" y="66">62</text><text x="521" y="66">25</text><text x="569" y="66">76</text>
   </g>
-  <g font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">
+  <g font-size="10.5" font-family="'Roboto Mono', Consolas, monospace" text-anchor="middle" fill="#64748b">
     <text x="329" y="93">1</text><text x="377" y="93">2</text><text x="425" y="93">3</text>
     <text x="473" y="93">4</text><text x="521" y="93">5</text><text x="569" y="93">6</text>
   </g>
-  <text x="377" y="114" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">◄─ Nút nhánh (1..⌊n/2⌋) ─►</text>
-  <text x="521" y="114" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">◄─ Nút lá (đã vun sẵn!) ─►</text>
+  <text x="377" y="114" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">← Nút nhánh (1..⌊n/2⌋) →</text>
+  <text x="521" y="114" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">← Nút lá (đã vun sẵn!) →</text>
   <text x="305" y="145" font-size="11.5" fill="#475569">• 1-indexed: Cha = i/2 | Trái = 2i | Phải = 2i+1</text>
   <text x="305" y="165" font-size="11.5" fill="#475569">• 0-indexed (mảng C): Cha = (i-1)/2 | Trái = 2i+1 | Phải = 2i+2</text>
 </svg>
@@ -49,7 +49,7 @@ const SVG_HEAP_ARRAY = `
 
 const SVG_BFS_VS_DFS = `
 <div class="svg-box">
-<svg viewBox="0 0 620 175" width="620" height="175" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 620 175" width="620" height="175" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <!-- BFS -->
   <text x="150" y="18" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">BFS — Sóng nước loang tròn (Queue)</text>
   <circle cx="150" cy="95" r="65" fill="none" stroke="#99f6e4" stroke-width="2" stroke-dasharray="5 4"/>
@@ -105,7 +105,7 @@ window.DSA_THEORY_DEEP.heap = {
     </ul>
 
     <h4>2. Tại sao Build-Heap lại là O(n) chứ không phải O(n log n)?</h4>
-    <p>Dù ta gọi <code>heapify</code> khoảng <code>n/2</code> lần, hầu hết các nút nằm ở gần đáy cây nên chỉ trượt xuống 1 hoặc 2 bước; chỉ có duy nhất 1 nút gốc mới có thể trượt tối đa <code>log₂n</code> bước. Cộng tổng chiều cao trượt của tất cả các nút ra kết quả toán học bị chặn bởi <strong>2n = O(n)</strong>!</p>
+    <p>Dù ta gọi <code>heapify</code> khoảng <code>n/2</code> lần, hầu hết các nút nằm ở gần đáy cây nên chỉ trượt xuống 1 hoặc 2 bước; chỉ có duy nhất 1 nút gốc mới có thể trượt tối đa <code>log<sub>2</sub>n</code> bước. Cộng tổng chiều cao trượt của tất cả các nút ra kết quả toán học bị chặn bởi <strong>2n = O(n)</strong>!</p>
   `,
   traps: `
     <ul>
@@ -130,8 +130,8 @@ window.DSA_THEORY_DEEP.sorting = {
   essence: `
     <p><strong>Đừng học thuộc code 7 thuật toán như vẹt — hãy nhớ hình ảnh hành động của từng thuật toán, từ đó tự viết ra code C và tự chạy tay được ngay!</strong></p>
     <ul>
-      <li><strong>Insertion Sort (Chèn) = Xếp bài tây trên tay:</strong> Tay trái cầm xấp bài đã xếp tăng dần. Tay phải rút từng lá bài mới (<code>key</code>), kéo các lá lớn hơn trên tay trái sang phải để chừa đúng 1 khe rồi chèn lá mới vào. <em>→ Bài gần xếp sẵn rồi thì chẳng cần kéo lá nào ⇒ nhanh như gió <strong>O(n)</strong>!</em></li>
-      <li><strong>Selection Sort (Chọn) = Chọn học sinh thấp nhất xếp đầu hàng:</strong> Quét hết cả lớp tìm đúng 1 bạn thấp nhất đổi lên vị trí 1; rồi quét phần còn lại tìm bạn thấp nhì đổi lên vị trí 2... <em>→ Dù lớp đã xếp sẵn vẫn phải quét hết cả lớp mới dám chắc ai thấp nhất ⇒ luôn <strong>O(n²)</strong>, bù lại số lần đổi chỗ cực ít (≤ n - 1)!</em></li>
+      <li><strong>Insertion Sort (Chèn) = Xếp bài tây trên tay:</strong> Tay trái cầm xấp bài đã xếp tăng dần. Tay phải rút từng lá bài mới (<code>key</code>), kéo các lá lớn hơn trên tay trái sang phải để chừa đúng 1 khe rồi chèn lá mới vào. <em>→ Bài gần xếp sẵn rồi thì chẳng cần kéo lá nào → nhanh như gió <strong>O(n)</strong>!</em></li>
+      <li><strong>Selection Sort (Chọn) = Chọn học sinh thấp nhất xếp đầu hàng:</strong> Quét hết cả lớp tìm đúng 1 bạn thấp nhất đổi lên vị trí 1; rồi quét phần còn lại tìm bạn thấp nhì đổi lên vị trí 2... <em>→ Dù lớp đã xếp sẵn vẫn phải quét hết cả lớp mới dám chắc ai thấp nhất → luôn <strong>O(n<sup>2</sup>)</strong>, bù lại số lần đổi chỗ cực ít (≤ n - 1)!</em></li>
       <li><strong>Bubble Sort (Nổi bọt) = So từng cặp đứng cạnh nhau:</strong> Ai đứng sai thứ tự thì đổi chỗ ngay. Sau 1 lượt, phần tử cực trị "nổi" về đúng đầu/cuối. <strong>Bản cải tiến</strong> thêm cờ <code>swapped</code>: nếu cả lượt không ai phải đổi chỗ chứng tỏ cả hàng đã đúng thứ tự → dừng sớm (Best <strong>O(n)</strong>)!</li>
       <li><strong>Quick / Partition Sort (Phân đoạn) = Chọn 1 bạn làm mốc đứng giữa:</strong> Dồn toàn bộ người thấp hơn mốc sang trái, cao hơn mốc sang phải → <strong>bạn làm mốc đứng chuẩn vị trí vĩnh viễn!</strong> Rồi gọi đệ quy làm y hệt cho 2 nhóm trái &amp; phải.</li>
       <li><strong>Merge Sort (Trộn) = Chia nhỏ rồi ghép 2 hàng đã xếp:</strong> Xé đôi liên tục tới khi mỗi nhóm chỉ còn 1 người (1 người = tự động đã xếp!). Sau đó trộn từng cặp 2 hàng đã xếp thành 1 hàng lớn hơn bằng cách luôn lấy người đứng đầu nhỏ hơn trong 2 hàng.</li>
@@ -151,7 +151,7 @@ window.DSA_THEORY_DEEP.sorting = {
     </ul>
 
     <h4>2. Hiểu bản chất "Tính ổn định" (Stable Sort)</h4>
-    <p>Giả sử có 2 sinh viên <code>(An, 8đ)</code> đứng trước <code>(Bình, 8đ)</code>. Nếu sau khi sắp xếp theo điểm, <code>An</code> vẫn chắc chắn đứng trước <code>Bình</code> thì thuật toán là <strong>Ổn định (Stable)</strong>.</p>
+    <p>Giả sử có 2 sinh viên <strong>(An, 8đ)</strong> đứng trước <strong>(Bình, 8đ)</strong>. Nếu sau khi sắp xếp theo điểm, <strong>An</strong> vẫn chắc chắn đứng trước <strong>Bình</strong> thì thuật toán là <strong>Ổn định (Stable)</strong>.</p>
     <ul>
       <li><strong>Tại sao Insertion, Bubble, Merge ỔN ĐỊNH?</strong> Vì chúng chỉ so sánh/đổi chỗ phần tử kề nhau (với điều kiện <code>&gt;</code> chặt, không đổi khi <code>==</code>) hoặc ưu tiên lấy nửa trái trước khi bằng nhau (Merge).</li>
       <li><strong>Tại sao Selection, Quick, Heap KHÔNG ỔN ĐỊNH?</strong> Vì chúng thực hiện các cú <em>nhảy đổi chỗ tầm xa</em>, dễ hất phần tử bằng nhau đứng trước nhảy tít ra sau!</li>
@@ -159,7 +159,7 @@ window.DSA_THEORY_DEEP.sorting = {
   `,
   traps: `
     <ul>
-      <li><strong>Khi nào QuickSort bị chậm xuống O(n²)?</strong> Khi mảng <em>đã sắp xếp sẵn (tăng hoặc giảm)</em> mà lại chọn chốt ở đầu hoặc cuối → mỗi lần phân đoạn chỉ tách ra 0 phần tử và n-1 phần tử, biến thành cây lệch dài n tầng!</li>
+      <li><strong>Khi nào QuickSort bị chậm xuống O(n<sup>2</sup>)?</strong> Khi mảng <em>đã sắp xếp sẵn (tăng hoặc giảm)</em> mà lại chọn chốt ở đầu hoặc cuối → mỗi lần phân đoạn chỉ tách ra 0 phần tử và n-1 phần tử, biến thành cây lệch dài n tầng!</li>
       <li><strong>Chọn thuật toán cho mảng gần như đã sắp xếp:</strong> Chọn ngay <strong>Insertion Sort</strong> (hoặc Improved Bubble) vì đạt O(n), đừng chọn QuickSort!</li>
     </ul>
   `,
@@ -167,11 +167,11 @@ window.DSA_THEORY_DEEP.sorting = {
     <table class="dsa-table full-width">
       <thead><tr><th class="left">Thuật toán</th><th>Tốt nhất</th><th>TB</th><th>Xấu nhất</th><th>Bộ nhớ phụ</th><th>Ổn định</th></tr></thead>
       <tbody>
-        <tr><td class="left"><strong>Insertion Sort</strong></td><td><strong>O(n)</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
-        <tr><td class="left"><strong>Selection Sort</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Không</td></tr>
-        <tr><td class="left"><strong>Bubble Sort (gốc)</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
-        <tr><td class="left"><strong>Improved Bubble</strong></td><td><strong>O(n)</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
-        <tr><td class="left"><strong>Quick / Partition</strong></td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n²)</strong></td><td>O(log n)</td><td>Không</td></tr>
+        <tr><td class="left"><strong>Insertion Sort</strong></td><td><strong>O(n)</strong></td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Có</td></tr>
+        <tr><td class="left"><strong>Selection Sort</strong></td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Không</td></tr>
+        <tr><td class="left"><strong>Bubble Sort (gốc)</strong></td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Có</td></tr>
+        <tr><td class="left"><strong>Improved Bubble</strong></td><td><strong>O(n)</strong></td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Có</td></tr>
+        <tr><td class="left"><strong>Quick / Partition</strong></td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n<sup>2</sup>)</strong></td><td>O(log n)</td><td>Không</td></tr>
         <tr><td class="left"><strong>Merge Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n)</strong></td><td>Có</td></tr>
         <tr><td class="left"><strong>Heap Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>Không</td></tr>
       </tbody>
@@ -230,7 +230,7 @@ window.DSA_THEORY_DEEP.graphs = {
   mechanics: `
     <h4>1. Chọn cách lưu đồ thị: Ma trận kề vs Danh sách kề</h4>
     <ul>
-      <li><strong>Ma trận đỉnh kề A (n × n):</strong> Kẻ bảng 2 chiều, có cạnh thì điền <code>1</code>, không thì <code>0</code>. Hỏi "u có nối v không?" nhìn 1 ô <code>A[u][v]</code> ra ngay trong <strong>O(1)</strong>. Nhược điểm: luôn tốn <strong>O(V²)</strong> ô nhớ → nếu có 10.000 đỉnh mà chỉ có 20.000 cạnh (<em>đồ thị thưa</em>), gần 100 triệu ô toàn số 0 cực lãng phí!</li>
+      <li><strong>Ma trận đỉnh kề A (n × n):</strong> Kẻ bảng 2 chiều, có cạnh thì điền <code>1</code>, không thì <code>0</code>. Hỏi "u có nối v không?" nhìn 1 ô <code>A[u][v]</code> ra ngay trong <strong>O(1)</strong>. Nhược điểm: luôn tốn <strong>O(V<sup>2</sup>)</strong> ô nhớ → nếu có 10.000 đỉnh mà chỉ có 20.000 cạnh (<em>đồ thị thưa</em>), gần 100 triệu ô toàn số 0 cực lãng phí!</li>
       <li><strong>Ma trận cạnh kề / trọng số C:</strong> Chỉ dùng cho <strong>đồ thị có trọng số</strong>, ô <code>C[i][j]</code> ghi thẳng trọng số <code>w(i, j)</code> (không có cạnh ghi <code>θ</code> hoặc <code>∞</code>).</li>
       <li><strong>Danh sách kề:</strong> Mỗi đỉnh chỉ giữ 1 DSLK ghi đúng những hàng xóm nối trực tiếp với nó → bộ nhớ chỉ tốn <strong>O(V + E)</strong>, cực lý tưởng cho <strong>đồ thị thưa</strong>! Nhược điểm: muốn kiểm tra có cạnh (u, v) phải quét danh sách hàng xóm của u tốn tối đa <strong>O(V)</strong>.</li>
     </ul>
@@ -243,19 +243,19 @@ window.DSA_THEORY_DEEP.graphs = {
     </ul>
 
     <h4>3. Cây khung cực tiểu (MST — Kruskal vs Prim)</h4>
-    <p><strong>Bài toán đời thực:</strong> Có <code>n</code> thành phố, cần nối dây cáp sao cho mọi thành phố thông nhau với <strong>tổng chiều dài dây nhỏ nhất</strong>. Mạng lưới tối ưu chắc chắn không có vòng khép kín thừa (vì cắt 1 cạnh trong vòng vẫn thông mà rẻ hơn!) ⇒ luôn có đúng <strong><code>n - 1</code> cạnh</strong>!</p>
+    <p><strong>Bài toán đời thực:</strong> Có <code>n</code> thành phố, cần nối dây cáp sao cho mọi thành phố thông nhau với <strong>tổng chiều dài dây nhỏ nhất</strong>. Mạng lưới tối ưu chắc chắn không có vòng khép kín thừa (vì cắt 1 cạnh trong vòng vẫn thông mà rẻ hơn!) → luôn có đúng <strong><code>n - 1</code> cạnh</strong>!</p>
     <ul>
       <li><strong>Kruskal (nhìn toàn cục theo cạnh):</strong> Xếp tất cả cạnh từ rẻ → đắt; nhặt từng cạnh bỏ vào nếu nó <em>không tạo chu trình</em> (kiểm tra cực nhanh bằng cấu trúc <strong>Disjoint Set / Union-Find</strong>); đủ <code>n - 1</code> cạnh thì dừng.</li>
       <li><strong>Prim (mở rộng vết loang từ 1 đỉnh):</strong> Chọn 1 đỉnh gốc bất kỳ (vùng đã có điện). Mỗi bước chọn cạnh <strong>rẻ nhất nối 1 đỉnh trong vùng với 1 đỉnh ngoài vùng</strong> để mở rộng vùng lên cho tới khi phủ đủ <code>n</code> đỉnh.</li>
     </ul>
 
     <h4>4. Sắp xếp Topo (Thuật toán Kahn)</h4>
-    <p><strong>Hình dung:</strong> Xếp thứ tự học các môn đại học có điều kiện tiên quyết (cung <code>A → B</code> nghĩa là phải học A trước B). Môn nào không cần học môn nào trước (bán bậc vào <code>deg⁻ = 0</code>) thì học ngay → học xong gạch bỏ môn đó (giảm <code>deg⁻</code> của các môn đứng sau nó đi 1). Lặp lại tới hết! Nếu bị kẹt (còn môn mà chẳng môn nào có <code>deg⁻ = 0</code>) nghĩa là bị <strong>vòng tròn tiên quyết (có chu trình)</strong> → không có thứ tự Topo!</p>
+    <p><strong>Hình dung:</strong> Xếp thứ tự học các môn đại học có điều kiện tiên quyết (cung <code>A → B</code> nghĩa là phải học A trước B). Môn nào không cần học môn nào trước (bán bậc vào <code>deg<sup>-</sup> = 0</code>) thì học ngay → học xong gạch bỏ môn đó (giảm <code>deg<sup>-</sup></code> của các môn đứng sau nó đi 1). Lặp lại tới hết! Nếu bị kẹt (còn môn mà chẳng môn nào có <code>deg<sup>-</sup> = 0</code>) nghĩa là bị <strong>vòng tròn tiên quyết (có chu trình)</strong> → không có thứ tự Topo!</p>
 
     <h4>5. Bản chất 3 bài toán Tìm đường trọng tâm</h4>
     <ul>
-      <li><strong>Ma trận lũy thừa <code>Aᵈ</code> (kiểm tra đường đi ĐỘ DÀI ĐÚNG BẰNG d):</strong>
-        <br><em>Tại sao nhân ma trận kề lại đếm được đường đi?</em> Xét công thức nhân ma trận <code>(A²)[i][j] = Σ A[i][k] · A[k][j]</code>. Tích <code>A[i][k]·A[k][j]</code> bằng 1 khi và chỉ khi <em>vừa có cung i→k vừa có cung k→j</em> — tức là đúng <strong>1 con đường độ dài 2</strong> đi qua trạm trung gian <code>k</code>! Cộng hết mọi <code>k</code> ra tổng số đường đi độ dài 2. Nhân tiếp với <code>A</code> ra <code>A³</code> (độ dài 3), ..., <code>Aᵈ</code> (độ dài <code>d</code>)!</li>
+      <li><strong>Ma trận lũy thừa <code>A<sup>d</sup></code> (kiểm tra đường đi ĐỘ DÀI ĐÚNG BẰNG d):</strong>
+        <br><em>Tại sao nhân ma trận kề lại đếm được đường đi?</em> Xét công thức nhân ma trận <code>(A<sup>2</sup>)[i][j] = Σ A[i][k] · A[k][j]</code>. Tích <code>A[i][k]·A[k][j]</code> bằng 1 khi và chỉ khi <em>vừa có cung i→k vừa có cung k→j</em> — tức là đúng <strong>1 con đường độ dài 2</strong> đi qua trạm trung gian <code>k</code>! Cộng hết mọi <code>k</code> ra tổng số đường đi độ dài 2. Nhân tiếp với <code>A</code> ra <code>A<sup>3</sup></code> (độ dài 3), ..., <code>A<sup>d</sup></code> (độ dài <code>d</code>)!</li>
       <li><strong>Thuật toán Warshall xây dựng Ma trận đường đi <code>P</code> (có đường độ dài BẤT KỲ ≥ 1 hay không):</strong>
         <br>Thay vì tính nhiều lũy thừa, ta lần lượt cho phép đi nhờ qua đỉnh trung gian <code>k = 1, 2, ..., n</code>. Nếu đỉnh <code>i</code> đi được tới <code>k</code> (<code>P[i][k] == 1</code>), thì mọi nơi mà <code>k</code> đi tới được (hàng <code>k</code>), đỉnh <code>i</code> cũng sẽ đi tới được nhờ đi vòng qua <code>k</code>!
         <br><strong>→ Mẹo chạy tay siêu nhanh:</strong> Ở bước <code>k</code>, soi cột <code>k</code>; hàng <code>i</code> nào có số <code>1</code> thì lấy <strong>Hàng i = Hàng i OR Hàng k</strong>!</li>
@@ -266,7 +266,7 @@ window.DSA_THEORY_DEEP.graphs = {
   traps: `
     <ul>
       <li><strong>Khi nào Dijkstra SAI?</strong> Khi đồ thị có <strong>cạnh trọng số âm</strong> (vì lý luận "đi vòng chỉ làm dài thêm" bị phá vỡ → lúc đó phải dùng Bellman-Ford).</li>
-      <li><strong>Nhầm "Độ dài đường đi" với "Trọng số đường đi":</strong> Đề cương ghi rõ <em>Độ dài đường đi = số lượng cung trên đường đi</em> (để phân biệt với bài ma trận <code>Aᵈ</code>), còn Dijkstra tìm tổng trọng số nhỏ nhất!</li>
+      <li><strong>Nhầm "Độ dài đường đi" với "Trọng số đường đi":</strong> Đề cương ghi rõ <em>Độ dài đường đi = số lượng cung trên đường đi</em> (để phân biệt với bài ma trận <code>A<sup>d</sup></code>), còn Dijkstra tìm tổng trọng số nhỏ nhất!</li>
       <li><strong>Lỗi lập bảng Dijkstra <code>(d, p, k)</code>:</strong> Đỉnh nào đã chuyển <code>k = T</code> ở bước trước thì các dòng sau để trống (không cập nhật lại nữa!), và nhớ đổi luôn cột <code>p</code> mỗi khi giảm được cột <code>d</code>!</li>
     </ul>
   `,
@@ -274,11 +274,11 @@ window.DSA_THEORY_DEEP.graphs = {
     <table class="dsa-table full-width">
       <thead><tr><th class="left">Bài toán đồ thị</th><th>Thuật toán / Công cụ</th><th class="left">Điều kiện &amp; Lưu ý vàng</th></tr></thead>
       <tbody>
-        <tr><td class="left">Duyệt rộng / sâu</td><td>BFS (Queue) / DFS (Stack)</td><td class="left">O(V+E) với DS kề; O(V²) với ma trận kề</td></tr>
+        <tr><td class="left">Duyệt rộng / sâu</td><td>BFS (Queue) / DFS (Stack)</td><td class="left">O(V+E) với DS kề; O(V<sup>2</sup>) với ma trận kề</td></tr>
         <tr><td class="left">Cây khung cực tiểu</td><td>Kruskal / Prim</td><td class="left">Đồ thị vô hướng liên thông; kết quả đúng n - 1 cạnh</td></tr>
-        <tr><td class="left">Thứ tự Topo</td><td>Kahn (xóa deg⁻ = 0)</td><td class="left">Chỉ tồn tại với đồ thị có hướng KHÔNG chu trình (DAG)</td></tr>
+        <tr><td class="left">Thứ tự Topo</td><td>Kahn (xóa deg<sup>-</sup> = 0)</td><td class="left">Chỉ tồn tại với đồ thị có hướng KHÔNG chu trình (DAG)</td></tr>
         <tr><td class="left">Có đường đi i → j?</td><td>Ma trận đường đi P (Warshall)</td><td class="left">Tra <code>P[i][j] == 1</code></td></tr>
-        <tr><td class="left">Đường đi độ dài đúng d?</td><td>Ma trận lũy thừa Aᵈ</td><td class="left">Tra <code>Aᵈ[i][j] &gt; 0</code> (nhân thường ra số đường!)</td></tr>
+        <tr><td class="left">Đường đi độ dài đúng d?</td><td>Ma trận lũy thừa A<sup>d</sup></td><td class="left">Tra <code>A<sup>d</sup>[i][j] &gt; 0</code> (nhân thường ra số đường!)</td></tr>
         <tr><td class="left">Đường ngắn nhất từ 1 đỉnh</td><td>Dijkstra bảng (d, p, k)</td><td class="left">Trọng số không âm (w ≥ 0); truy vết ngược theo mảng <code>p</code></td></tr>
       </tbody>
     </table>

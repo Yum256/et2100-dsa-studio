@@ -6,8 +6,8 @@ Generated from `ui-ux-pro-max` datasets (`colors.csv` #17/#30/#43/#81, `typograp
 - **Style:** Minimalism & Swiss Technical Studio + Soft UI Evolution + Subtle Micro-interactions.
 - **Iconography:** Unified 20×20 outline SVG icon set (`stroke-width: 1.75`, `round` caps/joins). Zero structural emojis (`no-emoji-icons`). Decorative icons carry `aria-hidden="true"`.
 - **Typography:**
-  - UI & Vietnamese Prose: `Be Vietnam Pro` (400 / 500 / 600 / 700 / 800), base `15px–16px`, line-height `1.65`, reading measure `max-width: 72ch`.
-  - Code, Indices, Matrices & Keycaps: `JetBrains Mono` (400 / 500 / 600), `font-variant-numeric: tabular-nums`.
+  - UI & Vietnamese Prose: `Inter` Variable Font (`ital,wght@0,400..800;1,400..700` — full Vietnamese, Greek & true italics), base `15px`, line-height `1.62`, reading measure `max-width: 74ch`.
+  - Code, Indices, Matrices & Keycaps: `Roboto Mono` Variable Font (`ital,wght@0,400..700;1,400..700` — full Vietnamese & C code clarity), `font-variant-numeric: tabular-nums`.
   - Headings: `text-wrap: balance`, tight negative tracking (`-0.02em`).
 
 ## Semantic Color Tokens (WCAG AA/AAA Verified)

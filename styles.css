@@ -70,9 +70,9 @@
   --dur-base: 220ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Typography */
-  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+  /* Typography (100% Vietnamese + Greek + True Italic variable fonts) */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Noto Sans', Arial, sans-serif;
+  --font-mono: 'Roboto Mono', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
 }
 
 [data-theme="dark"] {
@@ -153,6 +153,33 @@ html, body {
 h1, h2, h3, h4, h5 {
   text-wrap: balance;
   letter-spacing: -0.02em;
+}
+
+sup, sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  font-weight: inherit;
+}
+sup { top: -0.42em; }
+sub { bottom: -0.22em; }
+sup sub { font-size: 0.82em; bottom: -0.18em; }
+
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.87em;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--primary);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+[data-theme="dark"] :not(pre) > code {
+  background: rgba(9, 13, 22, 0.65);
 }
 
 button, input, select, textarea {
@@ -1615,12 +1642,15 @@ table.dsa-table td.fixed-cell {
 
 .theory-block code {
   font-family: var(--font-mono);
+  font-style: normal;
   font-size: 0.87em;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   padding: 1px 6px;
   border-radius: 5px;
   color: var(--primary);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 [data-theme="dark"] .theory-block.essence code,
 [data-theme="dark"] .theory-block.traps code {

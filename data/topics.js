@@ -3,13 +3,13 @@ window.DSA_TOPICS = [
     id: 'complexity',
     name: 'Độ phức tạp & Lệnh tích cực',
     short: 'Big-O & Vòng lặp',
-    icon: '⏱️',
+    icon: 'complexity',
     desc: 'Phân tích thuật toán, lệnh tích cực, bẫy bước nhảy vòng lặp, hệ thức truy hồi.',
     theoryHtml: `
       <ul>
         <li><strong>5 tính chất giải thuật:</strong> Input, Output, Tính xác định, Tính dừng (hữu hạn), Tính hiệu quả.</li>
-        <li><strong>Thứ tự tăng trưởng:</strong> <code>O(1) &lt; O(log n) &lt; O(√n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ) &lt; O(n!)</code></li>
-        <li><strong>Quy tắc tính nhanh:</strong> Chỉ đếm <em>lệnh tích cực</em> (chạy nhiều lần nhất). Lệnh nối tiếp lấy <code>max</code>, vòng lặp lồng nhau lấy <code>tích</code> (cẩn thận khi vòng trong phụ thuộc biến ngoài!).</li>
+        <li><strong>Thứ tự tăng trưởng:</strong> <code>O(1) &lt; O(log n) &lt; O(√n) &lt; O(n) &lt; O(n log n) &lt; O(n<sup>2</sup>) &lt; O(n<sup>3</sup>) &lt; O(2<sup>n</sup>) &lt; O(n!)</code></li>
+        <li><strong>Quy tắc tính nhanh:</strong> Chỉ đếm <em>lệnh tích cực</em> (chạy nhiều lần nhất). Lệnh nối tiếp lấy <code>max</code>, vòng lặp lồng nhau lấy <strong>tích</strong> (cẩn thận khi vòng trong phụ thuộc biến ngoài!).</li>
       </ul>
       <table class="dsa-table full-width">
         <thead><tr><th class="left">Dạng vòng lặp / Truy hồi</th><th>Số lần chạy</th><th>Độ phức tạp</th></tr></thead>
@@ -19,7 +19,7 @@ window.DSA_TOPICS = [
           <tr><td class="left"><code>for (i = 1; i * i &lt;= n; i++)</code></td><td>√n</td><td><strong>O(√n)</strong></td></tr>
           <tr><td class="left"><code>for (i=1..n) for (j=i; j&gt;1; j/=2)</code></td><td>Σ log(i)</td><td><strong>O(n log n)</strong></td></tr>
           <tr><td class="left"><code>for (i=1..n; i*=2) for (j=1..i; j++)</code></td><td>1+2+4+...+n = 2n-1</td><td><strong>O(n)</strong> <em>(Bẫy!)</em></td></tr>
-          <tr><td class="left"><code>T(n) = 2T(n-1) + 1</code> (Tháp Hà Nội)</td><td>2ⁿ - 1</td><td><strong>O(2ⁿ)</strong></td></tr>
+          <tr><td class="left"><code>T(n) = 2T(n-1) + 1</code> (Tháp Hà Nội)</td><td>2<sup>n</sup> - 1</td><td><strong>O(2<sup>n</sup>)</strong></td></tr>
           <tr><td class="left"><code>T(n) = 2T(n/2) + O(n)</code> (MergeSort)</td><td>n log n</td><td><strong>O(n log n)</strong></td></tr>
         </tbody>
       </table>
@@ -32,7 +32,7 @@ window.DSA_TOPICS = [
     id: 'storage',
     name: 'Mảng & Danh sách liên kết',
     short: 'Mảng & DSLK (C)',
-    icon: '🔗',
+    icon: 'storage',
     desc: 'Lưu trữ tuần tự (tính địa chỉ ô nhớ), DSLK đơn/đôi/vòng, con trỏ C (malloc/free, Node**).',
     theoryHtml: `
       <ul>
@@ -55,7 +55,7 @@ window.DSA_TOPICS = [
     id: 'linear',
     name: 'Stack, Queue & Biến thể',
     short: 'Stack & Queue',
-    icon: '📚',
+    icon: 'linear',
     desc: 'LIFO/FIFO, tràn giả & hàng đợi vòng, hàng đợi ưu tiên, đổi cơ số, biểu thức hậu tố.',
     theoryHtml: `
       <ul>
@@ -72,14 +72,14 @@ window.DSA_TOPICS = [
     id: 'recursion',
     name: 'Đệ quy & Khử đệ quy',
     short: 'Đệ quy',
-    icon: '🔁',
+    icon: 'recursion',
     desc: 'Trường hợp cơ sở, truy vết cây gọi hàm đệ quy, đếm số lời gọi hàm, khử bằng vòng lặp / Stack.',
     theoryHtml: `
       <ul>
         <li><strong>Trường hợp cơ sở (Base case):</strong> Bắt buộc phải có để bảo đảm tiến trình dừng, tránh gọi vô hạn gây tràn Stack (Stack Overflow).</li>
-        <li><strong>Độ phức tạp không gian của đệ quy:</strong> Bằng <em>chiều sâu tối đa</em> của Call Stack (VD: Fibonacci ngây thơ có thời gian O(2ⁿ) nhưng không gian chỉ O(n)).</li>
+        <li><strong>Độ phức tạp không gian của đệ quy:</strong> Bằng <em>chiều sâu tối đa</em> của Call Stack (VD: Fibonacci ngây thơ có thời gian O(2<sup>n</sup>) nhưng không gian chỉ O(n)).</li>
         <li><strong>Khử đệ quy:</strong> Đệ quy đuôi/tuyến tính → dùng vòng lặp (giảm không gian về O(1)). Đệ quy đa nhánh → dùng Stack tường minh.</li>
-        <li><strong>Đếm số lần gọi hàm:</strong> Với <code>f(n)</code> gọi 2 lần <code>f(n-1)</code> dừng tại <code>n &lt;= 1</code>, số lần gọi là cây nhị phân đầy đủ cao <code>n</code>: <strong>2ⁿ - 1</strong> lần (với n=4 là 15 lần!).</li>
+        <li><strong>Đếm số lần gọi hàm:</strong> Với <code>f(n)</code> gọi 2 lần <code>f(n-1)</code> dừng tại <code>n &lt;= 1</code>, số lần gọi là cây nhị phân đầy đủ cao <code>n</code>: <strong>2<sup>n</sup> - 1</strong> lần (với n=4 là 15 lần!).</li>
       </ul>
     `
   },
@@ -87,7 +87,7 @@ window.DSA_TOPICS = [
     id: 'trees',
     name: 'Cây, BST, AVL & Cây tổng quát',
     short: 'Cây, BST & AVL',
-    icon: '🌳',
+    icon: 'trees',
     desc: 'Duyệt NLR/LNR/LRN, cây hoàn chỉnh, BST (chèn/xóa 3 TH), cân bằng AVL (LL/RR/LR/RL), cây TQ→NP.',
     theoryHtml: `
       <ul>
@@ -109,7 +109,7 @@ window.DSA_TOPICS = [
     id: 'heap',
     name: 'Heap & Vun đống',
     short: 'Heap & Vun đống',
-    icon: '⛰️',
+    icon: 'heap',
     desc: 'Max-Heap, Min-Heap, chỉ số mảng 1-indexed/0-indexed, Build-Heap từ ⌊n/2⌋ về 1.',
     theoryHtml: `
       <ul>
@@ -125,17 +125,17 @@ window.DSA_TOPICS = [
     id: 'sorting',
     name: 'Các giải thuật Sắp xếp',
     short: 'Sắp xếp',
-    icon: '📶',
+    icon: 'sorting',
     desc: '4 thuật toán cơ bản (có code C) + Quick/Partition (chốt đầu & cuối), Merge, Heap Sort.',
     theoryHtml: `
       <table class="dsa-table full-width">
         <thead><tr><th class="left">Thuật toán</th><th>Tốt nhất</th><th>TB</th><th>Xấu nhất</th><th>Bộ nhớ phụ</th><th>Ổn định</th></tr></thead>
         <tbody>
-          <tr><td class="left"><strong>Insertion Sort</strong> (Chèn)</td><td><strong>O(n)</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
-          <tr><td class="left"><strong>Selection Sort</strong> (Chọn)</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Không</td></tr>
-          <tr><td class="left"><strong>Bubble Sort</strong> (Nổi bọt gốc)</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
-          <tr><td class="left"><strong>Improved Bubble</strong> (Cờ swapped)</td><td><strong>O(n)</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Có</td></tr>
-          <tr><td class="left"><strong>Quick / Partition Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n²)</strong></td><td>O(log n)</td><td>Không</td></tr>
+          <tr><td class="left"><strong>Insertion Sort</strong> (Chèn)</td><td><strong>O(n)</strong></td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Có</td></tr>
+          <tr><td class="left"><strong>Selection Sort</strong> (Chọn)</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Không</td></tr>
+          <tr><td class="left"><strong>Bubble Sort</strong> (Nổi bọt gốc)</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Có</td></tr>
+          <tr><td class="left"><strong>Improved Bubble</strong> (Cờ swapped)</td><td><strong>O(n)</strong></td><td>O(n<sup>2</sup>)</td><td>O(n<sup>2</sup>)</td><td>O(1)</td><td>Có</td></tr>
+          <tr><td class="left"><strong>Quick / Partition Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n<sup>2</sup>)</strong></td><td>O(log n)</td><td>Không</td></tr>
           <tr><td class="left"><strong>Merge Sort</strong> (Trộn)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td><strong>O(n)</strong></td><td>Có</td></tr>
           <tr><td class="left"><strong>Heap Sort</strong> (Vun đống)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>Không</td></tr>
         </tbody>
@@ -152,7 +152,7 @@ window.DSA_TOPICS = [
     id: 'searching',
     name: 'Tìm kiếm & Hàm băm',
     short: 'Tìm kiếm & Băm',
-    icon: '🔍',
+    icon: 'searching',
     desc: 'Tìm tuần tự, tìm nhị phân (đếm phép so sánh & mid), bảng băm H(k) = k mod m & xử lý đụng độ.',
     theoryHtml: `
       <ul>
@@ -173,16 +173,16 @@ window.DSA_TOPICS = [
     id: 'graphs',
     name: 'Đồ thị (Mô tả & Lập bảng)',
     short: 'Đồ thị',
-    icon: '🕸️',
+    icon: 'graphs',
     desc: 'Ma trận kề/trọng số, danh sách kề, BFS/DFS, Kruskal/Prim, Topo, Warshall P, Aᵈ, Dijkstra (d,p,k).',
     theoryHtml: `
       <ul>
-        <li><strong>Lưu trữ đồ thị:</strong> Ma trận kề (O(V²), kiểm tra cạnh O(1)), Ma trận trọng số (đồ thị có trọng số), Danh sách kề (O(V+E), tối ưu cho <strong>đồ thị thưa</strong>, kiểm tra cạnh O(V)).</li>
-        <li><strong>BFS vs DFS:</strong> BFS dùng <strong>Queue</strong> (loang theo lớp, tìm đường ít cạnh nhất), DFS dùng <strong>Stack/Đệ quy</strong> (đi sâu hết nhánh). Đều O(V+E) với danh sách kề, O(V²) với ma trận kề.</li>
+        <li><strong>Lưu trữ đồ thị:</strong> Ma trận kề (O(V<sup>2</sup>), kiểm tra cạnh O(1)), Ma trận trọng số (đồ thị có trọng số), Danh sách kề (O(V+E), tối ưu cho <strong>đồ thị thưa</strong>, kiểm tra cạnh O(V)).</li>
+        <li><strong>BFS vs DFS:</strong> BFS dùng <strong>Queue</strong> (loang theo lớp, tìm đường ít cạnh nhất), DFS dùng <strong>Stack/Đệ quy</strong> (đi sâu hết nhánh). Đều O(V+E) với danh sách kề, O(V<sup>2</sup>) với ma trận kề.</li>
         <li><strong>Cây khung cực tiểu (MST — n-1 cạnh):</strong> <strong>Kruskal</strong> sắp cạnh tăng dần, thêm nếu không tạo chu trình; <strong>Prim</strong> mở rộng dần từ 1 đỉnh bằng cạnh nhỏ nhất nối trong-ngoài.</li>
-        <li><strong>Sắp xếp Topo (chỉ cho DAG — có hướng không chu trình):</strong> Thuật toán Kahn xóa dần đỉnh có bán bậc vào <code>deg⁻ = 0</code>.</li>
-        <li><strong>Ma trận đường đi P (Warshall):</strong> Ở bước <code>k = 1..n</code>, dòng nào có cột <code>k</code> bằng 1 thì lấy <code>Dòng i = Dòng i OR Dòng k</code>. Có đường từ i→j ⇔ <code>P[i][j] == 1</code>.</li>
-        <li><strong>Đường đi độ dài d:</strong> Tính lũy thừa ma trận kề <code>Aᵈ</code>; có đường độ dài d từ i→j ⇔ <code>Aᵈ[i][j] &gt; 0</code> (nhân thường cho ra đúng <em>số lượng</em> đường đi độ dài d!).</li>
+        <li><strong>Sắp xếp Topo (chỉ cho DAG — có hướng không chu trình):</strong> Thuật toán Kahn xóa dần đỉnh có bán bậc vào <code>deg<sup>-</sup> = 0</code>.</li>
+        <li><strong>Ma trận đường đi P (Warshall):</strong> Ở bước <code>k = 1..n</code>, dòng nào có cột <code>k</code> bằng 1 thì lấy <code>Dòng i = Dòng i OR Dòng k</code>. Có đường từ i→j ↔ <code>P[i][j] == 1</code>.</li>
+        <li><strong>Đường đi độ dài d:</strong> Tính lũy thừa ma trận kề <code>A<sup>d</sup></code>; có đường độ dài d từ i→j ↔ <code>A<sup>d</sup>[i][j] &gt; 0</code> (nhân thường cho ra đúng <em>số lượng</em> đường đi độ dài d!).</li>
         <li><strong>Dijkstra bảng chuẩn ET2100 <code>(d, p, k)</code>:</strong> Trọng số không âm. Mỗi bước chọn đỉnh có <code>k = F</code> và <code>d</code> nhỏ nhất → đổi thành <code>k = T</code> rồi cập nhật các đỉnh kề có <code>k = F</code> nếu <code>d[u] + w(u,v) &lt; d[v]</code>.</li>
       </ul>
     `

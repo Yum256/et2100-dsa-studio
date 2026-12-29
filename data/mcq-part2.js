@@ -1,6 +1,6 @@
 const SVG_GRAPH_251_Q8 = `
 <div class="svg-box">
-<svg viewBox="0 0 380 230" width="380" height="230" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 380 230" width="380" height="230" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <g stroke="#64748b" stroke-width="2">
     <line x1="60" y1="35" x2="180" y2="35"/><line x1="180" y1="35" x2="300" y2="35"/>
     <line x1="60" y1="35" x2="60" y2="115"/><line x1="60" y1="35" x2="180" y2="115"/>
@@ -34,7 +34,7 @@ const SVG_GRAPH_251_Q8 = `
 
 const SVG_GRAPH_251_Q10 = `
 <div class="svg-box">
-<svg viewBox="0 0 360 235" width="360" height="235" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 360 235" width="360" height="235" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <defs>
     <marker id="arr251" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338ca"/>

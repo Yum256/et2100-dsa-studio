@@ -4,7 +4,7 @@ window.DSA_THEORY_DEEP = window.DSA_THEORY_DEEP || {};
 // ---------- SVG MINH HỌA TRỰC QUAN ----------
 const SVG_RAM_VS_LL = `
 <div class="svg-box">
-<svg viewBox="0 0 640 165" width="640" height="165" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 640 165" width="640" height="165" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <!-- Array -->
   <text x="12" y="22" font-size="12.5" font-weight="800" fill="#4338ca">1. Mảng (Lưu trữ tuần tự — Liền kề nhau trong RAM)</text>
   <g stroke="#4338ca" stroke-width="1.6" fill="#eef2ff">
@@ -15,7 +15,7 @@ const SVG_RAM_VS_LL = `
     <text x="47" y="56">a[0] = 10</text><text x="117" y="56">a[1] = 20</text>
     <text x="187" y="56">a[2] = 30</text><text x="257" y="56">a[3] = 40</text>
   </g>
-  <g font-size="10.5" fill="#64748b" text-anchor="middle" font-family="JetBrains Mono, monospace">
+  <g font-size="10.5" fill="#64748b" text-anchor="middle" font-family="'Roboto Mono', Consolas, monospace">
     <text x="47" y="84">0x1000</text><text x="117" y="84">0x1004</text>
     <text x="187" y="84">0x1008</text><text x="257" y="84">0x100C</text>
   </g>
@@ -50,7 +50,7 @@ const SVG_RAM_VS_LL = `
 
 const SVG_CIRCULAR_QUEUE = `
 <div class="svg-box">
-<svg viewBox="0 0 620 155" width="620" height="155" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 620 155" width="620" height="155" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <text x="12" y="20" font-size="12" font-weight="800" fill="#b91c1c">Vấn đề TRÀN GIẢ ở Queue mảng thẳng (MAX = 5):</text>
   <g stroke="#cbd5e1" stroke-width="1.5">
     <rect x="12" y="30" width="54" height="32" fill="#f8fafc"/><rect x="66" y="30" width="54" height="32" fill="#f8fafc"/>
@@ -61,7 +61,7 @@ const SVG_CIRCULAR_QUEUE = `
     <text x="39" y="50" fill="#94a3b8">(trống)</text><text x="93" y="50" fill="#94a3b8">(trống)</text>
     <text x="147" y="50" fill="#94a3b8">(trống)</text><text x="201" y="50">44</text><text x="255" y="50">55</text>
   </g>
-  <g font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#64748b">
+  <g font-size="10.5" font-family="'Roboto Mono', Consolas, monospace" text-anchor="middle" fill="#64748b">
     <text x="39" y="76">[0]</text><text x="93" y="76">[1]</text><text x="147" y="76">[2]</text>
     <text x="201" y="76" fill="#0f766e" font-weight="700">[3] front</text>
     <text x="255" y="76" fill="#b91c1c" font-weight="700">[4] rear</text>
@@ -84,7 +84,7 @@ const SVG_CIRCULAR_QUEUE = `
 
 const SVG_FULL_VS_COMPLETE = `
 <div class="svg-box">
-<svg viewBox="0 0 600 185" width="600" height="185" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 600 185" width="600" height="185" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <!-- Full/Perfect -->
   <text x="135" y="18" font-size="12.5" font-weight="800" fill="#4338ca" text-anchor="middle">Cây nhị phân ĐẦY ĐỦ (cao h=3, 7 nút)</text>
   <g stroke="#4338ca" stroke-width="1.8">
@@ -100,7 +100,7 @@ const SVG_FULL_VS_COMPLETE = `
     <text x="135" y="45">1</text><text x="75" y="95">2</text><text x="195" y="95">3</text>
     <text x="45" y="148">4</text><text x="105" y="148">5</text><text x="165" y="148">6</text><text x="225" y="148">7</text>
   </g>
-  <text x="135" y="176" font-size="11" fill="#475569" text-anchor="middle">Kín toàn bộ các mức: đúng 2ʰ - 1 nút</text>
+  <text x="135" y="176" font-size="11" fill="#475569" text-anchor="middle">Kín toàn bộ các mức: đúng 2<tspan baseline-shift="super" font-size="8">h</tspan> - 1 nút</text>
 
   <!-- Complete -->
   <text x="450" y="18" font-size="12.5" font-weight="800" fill="#0f766e" text-anchor="middle">Cây nhị phân HOÀN CHỈNH (5 nút)</text>
@@ -124,7 +124,7 @@ const SVG_FULL_VS_COMPLETE = `
 
 const SVG_AVL_ROTATIONS = `
 <div class="svg-box">
-<svg viewBox="0 0 640 205" width="640" height="205" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 640 205" width="640" height="205" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <!-- LL -> Right Rotate -->
   <text x="155" y="18" font-size="12" font-weight="800" fill="#4338ca" text-anchor="middle">Dạng thẳng (LL) → Xoay PHẢI 1 lần</text>
   <g stroke="#b91c1c" stroke-width="1.8"><line x1="95" y1="45" x2="60" y2="95"/><line x1="60" y1="95" x2="28" y2="145"/></g>
@@ -134,7 +134,7 @@ const SVG_AVL_ROTATIONS = `
   <g font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#0f172a">
     <text x="95" y="45">30</text><text x="60" y="95">20</text><text x="28" y="145">10</text>
   </g>
-  <text x="140" y="96" font-size="16" font-weight="800" fill="#0f766e">⇒</text>
+  <text x="140" y="96" font-size="16" font-weight="800" fill="#0f766e">→</text>
   <g stroke="#0f766e" stroke-width="1.8"><line x1="225" y1="65" x2="185" y2="120"/><line x1="225" y1="65" x2="265" y2="120"/></g>
   <g stroke="#0f766e" stroke-width="1.6" fill="#ccfbf1">
     <circle cx="225" cy="65" r="14"/><circle cx="185" cy="120" r="14"/><circle cx="265" cy="120" r="14"/>
@@ -155,7 +155,7 @@ const SVG_AVL_ROTATIONS = `
   <g font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#0f172a">
     <text x="395" y="45">30</text><text x="355" y="95">10</text><text x="390" y="145">20</text>
   </g>
-  <text x="435" y="96" font-size="16" font-weight="800" fill="#0f766e">⇒</text>
+  <text x="435" y="96" font-size="16" font-weight="800" fill="#0f766e">→</text>
   <g stroke="#0f766e" stroke-width="1.8"><line x1="540" y1="65" x2="495" y2="120"/><line x1="540" y1="65" x2="585" y2="120"/></g>
   <g stroke="#0f766e" stroke-width="1.6" fill="#ccfbf1">
     <circle cx="540" cy="65" r="14"/><circle cx="495" cy="120" r="14"/><circle cx="585" cy="120" r="14"/>
@@ -169,7 +169,7 @@ const SVG_AVL_ROTATIONS = `
 
 const SVG_GEN_TO_BIN = `
 <div class="svg-box">
-<svg viewBox="0 0 600 185" width="600" height="185" font-family="Be Vietnam Pro, sans-serif">
+<svg viewBox="0 0 600 185" width="600" height="185" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
   <text x="120" y="18" font-size="12" font-weight="800" fill="#4338ca" text-anchor="middle">Cây tổng quát (cấp d = 3)</text>
   <g stroke="#4338ca" stroke-width="1.7">
     <line x1="120" y1="45" x2="50" y2="100"/><line x1="120" y1="45" x2="120" y2="100"/><line x1="120" y1="45" x2="190" y2="100"/>
@@ -184,7 +184,7 @@ const SVG_GEN_TO_BIN = `
     <text x="190" y="100">D</text><text x="30" y="155">E</text><text x="80" y="155">F</text>
   </g>
 
-  <text x="260" y="98" font-size="18" font-weight="800" fill="#0f766e">⇒</text>
+  <text x="260" y="98" font-size="18" font-weight="800" fill="#0f766e">→</text>
 
   <text x="440" y="18" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">Cây nhị phân (Trái = Con đầu, Phải = Em kề)</text>
   <g stroke-width="1.8">
@@ -211,7 +211,7 @@ const SVG_GEN_TO_BIN = `
 window.DSA_THEORY_DEEP.complexity = {
   essence: `
     <p><strong>Tại sao phải học Big-O thay vì bấm giờ chạy bằng giây?</strong> Vì cùng 1 đoạn code, chạy trên máy mạnh mất 0.1 giây nhưng máy yếu mất 2 giây. Do đó khoa học máy tính đo <em>tốc độ phình to của số phép toán</em> khi kích thước đầu vào <code>n</code> tăng lên rất lớn.</p>
-    <p><strong>Bản chất 1 câu của Big-O:</strong> Bỏ qua các hằng số nhỏ lẻ, chỉ giữ lại <em>số hạng tăng nhanh nhất</em>. Nếu <code>n</code> tăng lên 1.000.000, thì giữa <code>2n + 50</code> và <code>0.01n²</code>, hàm <code>n²</code> vẫn chậm hơn hàng nghìn lần — đó là lý do ta chỉ quan tâm bậc tăng trưởng.</p>
+    <p><strong>Bản chất 1 câu của Big-O:</strong> Bỏ qua các hằng số nhỏ lẻ, chỉ giữ lại <em>số hạng tăng nhanh nhất</em>. Nếu <code>n</code> tăng lên 1.000.000, thì giữa <code>2n + 50</code> và <code>0.01n<sup>2</sup></code>, hàm <code>n<sup>2</sup></code> vẫn chậm hơn hàng nghìn lần — đó là lý do ta chỉ quan tâm bậc tăng trưởng.</p>
   `,
   mechanics: `
     <h4>1. Quy trình 5 bước phân tích &amp; thiết kế giải thuật</h4>
@@ -227,13 +227,13 @@ window.DSA_THEORY_DEEP.complexity = {
     <p>Bạn <strong>không cần đếm từng dòng code</strong>! Chỉ cần tìm <strong>lệnh tích cực</strong> (lệnh nằm sâu nhất, chạy nhiều lần nhất) rồi hỏi: <em>"Nó chạy bao nhiêu lần theo n?"</em></p>
     <ul>
       <li><strong>Bước nhảy CỘNG / TRỪ hằng số (<code>i += c</code>):</strong> Đi bộ từng bước đều từ 0 đến n → mất <code>n / c</code> bước → <strong>O(n)</strong>.</li>
-      <li><strong>Bước nhảy NHÂN / CHIA hằng số (<code>i *= k</code> hoặc <code>i /= k</code>):</strong> Giống như chặt đôi tờ giấy liên tục. Sau <code>t</code> bước, giá trị đạt <code>kᵗ = n</code> ⇒ <code>t = logₖ(n)</code> → <strong>O(log n)</strong>. <em>(Ví dụ Đề 2024.1 Câu 29: <code>i /= 3</code> → log₃(N) = O(log N).)</em></li>
+      <li><strong>Bước nhảy NHÂN / CHIA hằng số (<code>i *= k</code> hoặc <code>i /= k</code>):</strong> Giống như chặt đôi tờ giấy liên tục. Sau <code>t</code> bước, giá trị đạt <code>k<sup>t</sup> = n</code> → <code>t = log<sub>k</sub>(n)</code> → <strong>O(log n)</strong>. <em>(Ví dụ Đề 2024.1 Câu 29: <code>i /= 3</code> → log<sub>3</sub>(N) = O(log N).)</em></li>
       <li><strong>Điều kiện <code>i * i &lt;= n</code> với <code>i++</code>:</strong> Vòng lặp dừng khi <code>i = √n</code> → <strong>O(√n)</strong>.</li>
-      <li><strong>Hai vòng lặp nối tiếp nhau (không lồng):</strong> Lấy cái lớn hơn: <code>O(n) + O(n²) = O(n²)</code>.</li>
+      <li><strong>Hai vòng lặp nối tiếp nhau (không lồng):</strong> Lấy cái lớn hơn: <code>O(n) + O(n<sup>2</sup>) = O(n<sup>2</sup>)</code>.</li>
       <li><strong>Hai vòng lặp lồng nhau ĐỘC LẬP:</strong> Nhân lại: ngoài chạy <code>n</code> lần, mỗi lần trong chạy <code>m</code> lần → <strong>O(n · m)</strong>.</li>
       <li><strong>Vòng lặp trong PHỤ THUỘC biến ngoài (RẤT HAY THI — PHẢI VIẾT TỔNG RA!):</strong>
         <ul>
-          <li><code>for (i=1..n) for (j=1..i)</code> → Tổng = <code>1 + 2 + 3 + ... + n = n(n+1)/2</code> → <strong>O(n²)</strong>.</li>
+          <li><code>for (i=1..n) for (j=1..i)</code> → Tổng = <code>1 + 2 + 3 + ... + n = n(n+1)/2</code> → <strong>O(n<sup>2</sup>)</strong>.</li>
           <li><code>for (i=1..n) { j=i; while(j&gt;1) j/=2; }</code> <em>(Đề 2025.1 Câu 28)</em> → Tổng = <code>log(1) + log(2) + ... + log(n) = log(n!)</code> → <strong>O(n log n)</strong>.</li>
           <li><code>for (i=1; i&lt;=n; i*=2) for (j=1; j&lt;=i; j++)</code> → Tổng = <code>1 + 2 + 4 + 8 + ... + n = 2n - 1</code> → <strong>O(n)</strong>! (Vì cấp số nhân công bội 2 có tổng chỉ xấp xỉ gấp đôi số hạng cuối!)</li>
         </ul>
@@ -243,15 +243,15 @@ window.DSA_THEORY_DEEP.complexity = {
   traps: `
     <ul>
       <li><strong>Bẫy <code>if (i == K)</code> trong vòng lặp (Đề 2015 Câu 1):</strong> Vòng <code>for (j=0..n)</code> nằm bên trong vòng <code>for (i=0..m)</code> nhưng bị bọc bởi <code>if (i == K)</code> → nó chỉ được chạy <strong>tối đa 1 lần duy nhất</strong>! Độ phức tạp là <strong>O(m + n)</strong>, KHÔNG phải O(m·n)!</li>
-      <li><strong>Nhầm thứ tự tăng trưởng:</strong> Nhớ câu thần chú từ nhanh → chậm: <code>1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</code>.</li>
+      <li><strong>Nhầm thứ tự tăng trưởng:</strong> Nhớ câu thần chú từ nhanh → chậm: <code>1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n<sup>2</sup> &lt; n<sup>3</sup> &lt; 2<sup>n</sup> &lt; n!</code>.</li>
     </ul>
   `,
   summaryHtml: `
     <table class="dsa-table full-width">
       <thead><tr><th class="left">Mẫu code hay gặp</th><th>Công thức đếm</th><th>Kết quả</th></tr></thead>
       <tbody>
-        <tr><td class="left"><code>for (i = N; i &gt; 1; i /= 3)</code></td><td>log₃(N)</td><td><strong>O(log N)</strong></td></tr>
-        <tr><td class="left"><code>for (i=1..n) { for (j=i; j&gt;1; j/=2) }</code></td><td>Σ log₂(i)</td><td><strong>O(n log n)</strong></td></tr>
+        <tr><td class="left"><code>for (i = N; i &gt; 1; i /= 3)</code></td><td>log<sub>3</sub>(N)</td><td><strong>O(log N)</strong></td></tr>
+        <tr><td class="left"><code>for (i=1..n) { for (j=i; j&gt;1; j/=2) }</code></td><td>Σ log<sub>2</sub>(i)</td><td><strong>O(n log n)</strong></td></tr>
         <tr><td class="left"><code>for (i=1..n; i*=2) for (j=1..i; j++)</code></td><td>1+2+4+...+n = 2n-1</td><td><strong>O(n)</strong></td></tr>
         <tr><td class="left"><code>for (i=0..m) { if (i==K) for (j=0..n)... }</code></td><td>m + n</td><td><strong>O(m + n)</strong></td></tr>
       </tbody>
@@ -264,7 +264,7 @@ window.DSA_THEORY_DEEP.storage = {
     <p><strong>Hình dung đời thực để nhớ bản chất mãi mãi:</strong></p>
     <ul>
       <li><strong>Mảng (Lưu trữ tuần tự) = Dãy phòng khách sạn liền kề nhau:</strong> Biết phòng 0 ở địa chỉ <code>0x1000</code>, mỗi phòng rộng 4 byte → muốn vào phòng 100 chỉ cần tính <code>0x1000 + 100×4</code> là nhảy thẳng tới ngay (<strong>O(1)</strong>). Nhưng nếu muốn nhét thêm 1 người vào phòng 0 thì toàn bộ 100 người phía sau phải dọn đồ lùi 1 phòng (<strong>O(n)</strong>)!</li>
-      <li><strong>Danh sách liên kết (Móc nối) = Trò chơi truy tìm kho báu:</strong> Mỗi nút (Node) nằm ở 1 chỗ bất kỳ trong RAM và cầm 1 tờ giấy (<code>con trỏ next</code>) ghi địa chỉ nút tiếp theo. Muốn chèn/xóa chỉ cần sửa địa chỉ trên tờ giấy (<strong>O(1)</strong>), nhưng muốn tìm nút thứ 100 thì bắt buộc phải đi bộ lần lượt từ nút 1 → 2 → ... → 100 (<strong>O(n)</strong>)!</li>
+      <li><strong>Danh sách liên kết (Móc nối) = Trò chơi truy tìm kho báu:</strong> Mỗi nút (Node) nằm ở 1 chỗ bất kỳ trong RAM và cầm 1 tờ giấy (con trỏ <code>next</code>) ghi địa chỉ nút tiếp theo. Muốn chèn/xóa chỉ cần sửa địa chỉ trên tờ giấy (<strong>O(1)</strong>), nhưng muốn tìm nút thứ 100 thì bắt buộc phải đi bộ lần lượt từ nút 1 → 2 → ... → 100 (<strong>O(n)</strong>)!</li>
     </ul>
     ${SVG_RAM_VS_LL}
   `,
@@ -273,7 +273,7 @@ window.DSA_THEORY_DEEP.storage = {
     <ul>
       <li>Mảng 1 chiều: <code>&amp;a[i] = &amp;a[0] + i × sizeof(kiểu)</code>. Nói tổng quát hơn: <code>&amp;a[k] = &amp;a[m] + (k - m) × sizeof(kiểu)</code>.</li>
       <li><strong>Ví dụ Đề 2024.1 Câu 14 &amp; 2022.1 Câu 5:</strong> <code>char</code> chiếm 1 byte, <code>short</code> chiếm 2 byte, <code>int</code> chiếm 4 byte. Ngoài ra trong C: <code>arr[i]</code> hoàn toàn tương đương <code>*(arr + i)</code> và <code>*(i + arr)</code>; còn chuỗi <code>char s[] = "Hello";</code> tốn <strong>6 byte</strong> (vì luôn có thêm ký tự kết thúc <code>'\\0'</code>)!</li>
-      <li>Mảng 2 chiều <code>A[M][N]</code> trong C lưu <strong>theo từng hàng (Row-major)</strong>: hết hàng 0 (gồm <code>N</code> phần tử) mới tới hàng 1 ⇒ <code>Addr(A[i][j]) = Base + (i × N + j) × sizeof(T)</code>.</li>
+      <li>Mảng 2 chiều <code>A[M][N]</code> trong C lưu <strong>theo từng hàng (Row-major)</strong>: hết hàng 0 (gồm <code>N</code> phần tử) mới tới hàng 1 → <code>Addr(A[i][j]) = Base + (i × N + j) × sizeof(T)</code>.</li>
     </ul>
 
     <h4>2. Bản chất 3 loại DSLK &amp; Vai trò con trỏ <code>tail</code></h4>
@@ -369,28 +369,28 @@ window.DSA_THEORY_DEEP.recursion = {
     <p>Đừng tính nhẩm trong đầu! Hãy vẽ nhanh <strong>Cây gọi hàm</strong> từ gốc xuống lá, rồi cộng từ dưới lá lên:</p>
     <ul>
       <li><strong>Ví dụ Đề 2024.2 Câu 29:</strong> <code>count(n) { if (n &lt;= 1) return 1; return count(n-1) + count(n-1); }</code>. Hỏi <strong>tổng số lần gọi hàm</strong> khi chạy <code>count(4)</code>?
-        <br>Mỗi nút n&gt;1 đẻ ra 2 nhánh con → tạo cây nhị phân đầy đủ cao 4: mức 1 có <code>1</code> lời gọi (<code>count(4)</code>), mức 2 có <code>2</code>, mức 3 có <code>4</code>, mức 4 có <code>8</code> ⇒ Tổng = <code>1 + 2 + 4 + 8 = 2⁴ - 1 = 15</code> lần!</li>
-      <li><strong>Tại sao Fibonacci đệ quy có Thời gian O(2ⁿ) nhưng Không gian chỉ O(n)?</strong>
+        <br>Mỗi nút n&gt;1 đẻ ra 2 nhánh con → tạo cây nhị phân đầy đủ cao 4: mức 1 có <code>1</code> lời gọi (<code>count(4)</code>), mức 2 có <code>2</code>, mức 3 có <code>4</code>, mức 4 có <code>8</code> → Tổng = <code>1 + 2 + 4 + 8 = 2<sup>4</sup> - 1 = 15</code> lần!</li>
+      <li><strong>Tại sao Fibonacci đệ quy có Thời gian O(2<sup>n</sup>) nhưng Không gian chỉ O(n)?</strong>
         <br>Vì máy tính chạy <em>xong hẳn nhánh trái</em> rồi giải phóng Stack của nhánh trái xong mới sang nhánh phải! Tại mọi thời điểm, trên Call Stack chỉ chứa tối đa <strong>chiều sâu 1 nhánh dài nhất</strong> (<code>n</code> khung hàm) → Không gian = <strong>O(n)</strong>!</li>
     </ul>
 
     <h4>3. Hiểu bản chất Định lý Thợ (Master Theorem) — Không cần học vẹt!</h4>
-    <p>Cho phương trình chia để trị <code>T(n) = a·T(n/b) + f(n)</code> (chia thành <code>a</code> bài toán con cỡ <code>n/b</code>, chi phí gộp ở mỗi nút là <code>f(n)</code>). Tổng số lá của cây đệ quy sẽ cỡ <code>n^(log_b a)</code>. Chỉ có 3 kịch bản thi nhau xem <strong>ai nặng hơn</strong>:</p>
+    <p>Cho phương trình chia để trị <code>T(n) = a·T(n/b) + f(n)</code> (chia thành <code>a</code> bài toán con cỡ <code>n/b</code>, chi phí gộp ở mỗi nút là <code>f(n)</code>). Tổng số lá của cây đệ quy sẽ cỡ <code>n<sup>log<sub>b</sub>a</sup></code>. Chỉ có 3 kịch bản thi nhau xem <strong>ai nặng hơn</strong>:</p>
     <ul>
-      <li><strong>Lá nặng hơn gốc</strong> (<code>f(n)</code> nhỏ hơn <code>n^(log_b a)</code>): tổng chi phí nằm ở đám lá → <code>T(n) = Θ(n^(log_b a))</code>. <em>(VD duyệt cây: <code>2T(n/2) + 1</code> → lá cỡ <code>n¹ = n</code> thắng 1 ⇒ <strong>O(n)</strong>.)</em></li>
-      <li><strong>Gốc và lá ngang sức</strong> (<code>f(n) = Θ(n^(log_b a))</code>): mọi tầng đều tốn như nhau, có <code>log n</code> tầng → nhân thêm <code>log n</code>! <em>(VD MergeSort: <code>2T(n/2) + n</code> → cả gốc lẫn lá đều <code>n</code> ⇒ <strong>O(n log n)</strong>. Binary Search: <code>T(n/2) + 1</code> → lá <code>n⁰ = 1</code> ngang gốc 1 ⇒ <strong>O(log n)</strong>.)</em></li>
-      <li><strong>Gốc nặng hơn lá</strong> (<code>f(n)</code> lớn hơn <code>n^(log_b a)</code>): gốc gánh hết → <code>T(n) = Θ(f(n))</code>.</li>
+      <li><strong>Lá nặng hơn gốc</strong> (<code>f(n)</code> nhỏ hơn <code>n<sup>log<sub>b</sub>a</sup></code>): tổng chi phí nằm ở đám lá → <code>T(n) = Θ(n<sup>log<sub>b</sub>a</sup>)</code>. <em>(VD duyệt cây: <code>2T(n/2) + 1</code> → lá cỡ <code>n<sup>1</sup> = n</code> thắng 1 → <strong>O(n)</strong>.)</em></li>
+      <li><strong>Gốc và lá ngang sức</strong> (<code>f(n) = Θ(n<sup>log<sub>b</sub>a</sup>)</code>): mọi tầng đều tốn như nhau, có <code>log n</code> tầng → nhân thêm <code>log n</code>! <em>(VD MergeSort: <code>2T(n/2) + n</code> → cả gốc lẫn lá đều <code>n</code> → <strong>O(n log n)</strong>. Binary Search: <code>T(n/2) + 1</code> → lá <code>n<sup>0</sup> = 1</code> ngang gốc 1 → <strong>O(log n)</strong>.)</em></li>
+      <li><strong>Gốc nặng hơn lá</strong> (<code>f(n)</code> lớn hơn <code>n<sup>log<sub>b</sub>a</sup></code>): gốc gánh hết → <code>T(n) = Θ(f(n))</code>.</li>
     </ul>
 
     <h4>4. Khử đệ quy</h4>
     <ul>
-      <li><strong>Đệ quy tuyến tính / Đệ quy đuôi</strong> (chỉ gọi đệ quy 1 lần, VD giai thừa, tìm nhị phân): đổi thẳng sang <code>while / for</code> → bộ nhớ giảm từ <code>O(n)</code> xuống <strong>O(1)</strong>!</li>
+      <li><strong>Đệ quy tuyến tính / Đệ quy đuôi</strong> (chỉ gọi đệ quy 1 lần, VD giai thừa, tìm nhị phân): đổi thẳng sang <code>while</code> / <code>for</code> → bộ nhớ giảm từ <code>O(n)</code> xuống <strong>O(1)</strong>!</li>
       <li><strong>Đệ quy đa nhánh</strong> (duyệt cây, QuickSort): tự khai báo một <strong>Stack tường minh</strong> để làm thay việc của Call Stack hệ thống.</li>
     </ul>
   `,
   traps: `
     <ul>
-      <li><strong>Đọc kỹ câu hỏi:</strong> Đề hỏi <em>"Giá trị trả về của hàm"</em> hay <em>"Tổng số lần gọi hàm"</em>! Với <code>count(4)</code> ở trên: <em>giá trị trả về</em> là <code>2³ = 8</code>, nhưng <em>tổng số lần gọi hàm</em> là <code>2⁴ - 1 = 15</code>!</li>
+      <li><strong>Đọc kỹ câu hỏi:</strong> Đề hỏi <em>"Giá trị trả về của hàm"</em> hay <em>"Tổng số lần gọi hàm"</em>! Với <code>count(4)</code> ở trên: <em>giá trị trả về</em> là <code>2<sup>3</sup> = 8</code>, nhưng <em>tổng số lần gọi hàm</em> là <code>2<sup>4</sup> - 1 = 15</code>!</li>
       <li><strong>Phép chia nguyên trong C:</strong> <code>5 / 2 = 2</code>, <code>10 / 3 = 3</code> (luôn cắt bỏ phần thập phân, không làm tròn!).</li>
     </ul>
   `,
@@ -401,7 +401,7 @@ window.DSA_THEORY_DEEP.recursion = {
         <tr><td class="left"><code>T(n) = T(n-1) + O(1)</code></td><td>O(n)</td><td>O(n)</td><td class="left">Giai thừa n!</td></tr>
         <tr><td class="left"><code>T(n) = T(n/2) + O(1)</code></td><td>O(log n)</td><td>O(log n)</td><td class="left">Tìm kiếm nhị phân</td></tr>
         <tr><td class="left"><code>T(n) = 2T(n/2) + O(n)</code></td><td>O(n log n)</td><td>O(log n)</td><td class="left">Merge Sort</td></tr>
-        <tr><td class="left"><code>T(n) = 2T(n-1) + O(1)</code></td><td>O(2ⁿ)</td><td>O(n)</td><td class="left">Tháp Hà Nội</td></tr>
+        <tr><td class="left"><code>T(n) = 2T(n-1) + O(1)</code></td><td>O(2<sup>n</sup>)</td><td>O(n)</td><td class="left">Tháp Hà Nội</td></tr>
       </tbody>
     </table>
   `
@@ -419,7 +419,7 @@ window.DSA_THEORY_DEEP.trees = {
   mechanics: `
     <h4>1. Phân biệt trực quan Cây Đầy đủ vs Cây Hoàn chỉnh</h4>
     ${SVG_FULL_VS_COMPLETE}
-    <p><strong>Chiều cao nhỏ nhất của cây có n nút:</strong> Nếu gốc ở mức 1 thì cây đầy đủ cao <code>h</code> chứa tối đa <code>2ʰ - 1</code> nút. VD 15 nút → <code>2⁴ - 1 = 15</code> ⇒ độ cao nhỏ nhất <code>h = 4</code> (hoặc bằng 3 nếu quy ước gốc mức 0).</p>
+    <p><strong>Chiều cao nhỏ nhất của cây có n nút:</strong> Nếu gốc ở mức 1 thì cây đầy đủ cao <code>h</code> chứa tối đa <code>2<sup>h</sup> - 1</code> nút. VD 15 nút → <code>2<sup>4</sup> - 1 = 15</code> → độ cao nhỏ nhất <code>h = 4</code> (hoặc bằng 3 nếu quy ước gốc mức 0).</p>
 
     <h4>2. Bản chất 3 phép duyệt cây &amp; Mẹo không bao giờ nhầm</h4>
     <p>Tên phép duyệt nói lên <strong>thời điểm bạn in nút GỐC (N)</strong> (còn Trái <code>L</code> luôn đi trước Phải <code>R</code>!):</p>
@@ -434,8 +434,8 @@ window.DSA_THEORY_DEEP.trees = {
       <li><strong>0 con (nút lá):</strong> Cắt đứt khỏi cha và <code>free()</code>.</li>
       <li><strong>1 con:</strong> Cho ông nội nhận thẳng cháu làm con (nối cha của nút bị xóa tới đứa con duy nhất của nó), rồi <code>free()</code>.</li>
       <li><strong>2 con (khó nhất — hiểu bản chất sẽ nhớ ngay!):</strong> Ta không thể cắt thẳng nút <code>X</code> vì nó kéo theo 2 nhánh con. Ta cần tìm 1 nút khác trong cây đưa lên thay vị trí <code>X</code> mà <strong>vẫn giữ nguyên luật Trái &lt; Gốc &lt; Phải</strong>. Chỉ có đúng 2 ứng viên hợp lệ:
-        <br>① <strong>Nút nhỏ nhất bên cây con PHẢI</strong> (đi sang phải 1 bước rồi đi tận cùng bên trái — In-order Successor), HOẶC
-        <br>② <strong>Nút lớn nhất bên cây con TRÁI</strong> (đi sang trái 1 bước rồi đi tận cùng bên phải — In-order Predecessor).
+        <br><strong>(1)</strong> <strong>Nút nhỏ nhất bên cây con PHẢI</strong> (đi sang phải 1 bước rồi đi tận cùng bên trái — In-order Successor), HOẶC
+        <br><strong>(2)</strong> <strong>Nút lớn nhất bên cây con TRÁI</strong> (đi sang trái 1 bước rồi đi tận cùng bên phải — In-order Predecessor).
         <br><em>Tại sao xóa nút thế mạng này lại dễ?</em> Vì nó nằm tận cùng bên trái (hoặc phải) nên chắc chắn nó chỉ có tối đa <strong>1 con</strong> → rơi về TH 0 hoặc 1 con!</li>
     </ul>
 

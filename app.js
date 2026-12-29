@@ -83,6 +83,25 @@
       .replace(/"/g, '&quot;');
   }
 
+  const SUP_MAP = {
+    '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+    '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+    'ⁿ': 'n', 'ᵈ': 'd', 'ʰ': 'h', 'ᵗ': 't', '⁻': '-', '⁽': '(', '⁾': ')'
+  };
+  const SUB_MAP = {
+    '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+    '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₖ': 'k'
+  };
+
+  function escMath(str) {
+    return esc(str)
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵈʰᵗ⁻⁽⁾]+/g, m => '<sup>' + m.replace(/./g, ch => SUP_MAP[ch] || ch) + '</sup>')
+      .replace(/[₀₁₂₃₄₅₆₇₈₉ₖ]+/g, m => '<sub>' + m.replace(/./g, ch => SUB_MAP[ch] || ch) + '</sub>')
+      .replace(/⇒/g, '→')
+      .replace(/⇔/g, '↔')
+      .replace(/≪/g, '&lt;&lt;');
+  }
+
   const C_TOKEN_RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[ \t]*[a-zA-Z_]+|\b(?:if|else|for|while|do|return|break|continue|switch|case|default|typedef|struct|sizeof|NULL|const)\b|\b(?:int|char|void|float|double|long|short|unsigned|signed|size_t)\b|\b0x[0-9a-fA-F]+\b|\b\d+(?:\.\d+)?\b)/g;
 
   function highlightCBlock(code, filename = 'solution.c') {
@@ -278,7 +297,7 @@
               </div>
             </div>
           </div>
-          <p>${esc(t.desc)}</p>
+          <p>${escMath(t.desc)}</p>
           <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
           <div class="topic-actions">
             ${tMcq.length ? `<button class="btn btn-sm" data-jump="mcq" data-topic="${t.id}">${ic('mcq', 14)} Trắc nghiệm (${tMcqOk}/${tMcq.length})</button>` : ''}
@@ -458,7 +477,7 @@
       return `
         <button class="${cls}" data-opt="${idx}">
           <span class="option-letter">${letters[idx]}</span>
-          <span class="option-text">${esc(opt)}</span>
+          <span class="option-text">${escMath(opt)}</span>
           ${statusIcon}
         </button>`;
     }).join('');
@@ -496,7 +515,7 @@
             </div>
           </div>
 
-          <div class="question-stem">${esc(cur.question)}</div>
+          <div class="question-stem">${escMath(cur.question)}</div>
           ${cur.code ? highlightCBlock(cur.code, 'snippet.c') : ''}
           ${cur.visualHtml ? `<div class="question-visual">${cur.visualHtml}</div>` : ''}
 
@@ -508,7 +527,7 @@
                 ${isCorrect ? ic('checkCircle', 17) : ic('xCircle', 17)}
                 <span>${isCorrect ? 'Chính xác!' : `Chưa đúng — Đáp án chuẩn là ${letters[cur.answer]}`}</span>
               </div>
-              <div class="explanation-body">${esc(cur.explanation)}</div>
+              <div class="explanation-body">${escMath(cur.explanation)}</div>
             </div>
           ` : ''}
 
@@ -666,7 +685,7 @@
     const sidebarCards = list.map(e => `
       <button class="list-card ${e.id === cur.id ? 'active' : ''}" data-es="${e.id}">
         <div class="list-card-title">
-          <span>${esc(e.title)}</span>
+          <span>${escMath(e.title)}</span>
         </div>
         <div class="list-card-meta">
           ${ic(e.topic, 13)} <span>${esc(e.category)}</span>
@@ -682,7 +701,7 @@
 
     const stepsHtml = cur.steps.slice(0, shownCount).map(st => `
       <div class="step-card">
-        <h5>${ic('lightbulb', 15)} ${esc(st.title)}</h5>
+        <h5>${ic('lightbulb', 15)} ${escMath(st.title)}</h5>
         <div>${st.html}</div>
       </div>
     `).join('');
@@ -701,8 +720,8 @@
             </button>
           </div>
 
-          <h3 style="margin:0 0 10px;font-size:18px">${esc(cur.title)}</h3>
-          <div class="question-stem" style="font-weight:500">${esc(cur.prompt)}</div>
+          <h3 style="margin:0 0 10px;font-size:18px">${escMath(cur.title)}</h3>
+          <div class="question-stem" style="font-weight:500">${escMath(cur.prompt)}</div>
           ${cur.visualHtml ? `<div class="question-visual">${cur.visualHtml}</div>` : ''}
 
           <label for="esScratchpad" style="font-size:12.5px;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:6px;margin-top:14px">
@@ -908,8 +927,8 @@
             </button>
           </div>
 
-          <h3 style="margin:0 0 8px;font-size:18px">${esc(cur.title)}</h3>
-          <p style="margin:0 0 14px;font-size:14px;color:var(--text-muted)">${esc(cur.description)}</p>
+          <h3 style="margin:0 0 8px;font-size:18px">${escMath(cur.title)}</h3>
+          <p style="margin:0 0 14px;font-size:14px;color:var(--text-muted)">${escMath(cur.description)}</p>
 
           <div class="mode-tabs" role="tablist">
             <button class="mode-tab ${ui.codeMode === 'blank' ? 'active' : ''}" data-cmode="blank" role="tab" aria-selected="${ui.codeMode === 'blank'}">
@@ -924,7 +943,7 @@
 
           <div class="callout" style="margin-top:16px">
             <span class="callout-icon">${ic('alertTriangle', 17)}</span>
-            <div><strong>Bẫy ngôn ngữ C hay mất điểm:</strong> ${esc(cur.pointerTrap)}</div>
+            <div><strong>Bẫy ngôn ngữ C hay mất điểm:</strong> ${escMath(cur.pointerTrap)}</div>
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
@@ -938,7 +957,7 @@
           ${ui.codeShowHint ? `
             <div class="callout info" style="margin-top:12px">
               <span class="callout-icon">${ic('lightbulb', 17)}</span>
-              <div><strong>Gợi ý thuật toán:</strong> ${esc(cur.hint)}</div>
+              <div><strong>Gợi ý thuật toán:</strong> ${escMath(cur.hint)}</div>
             </div>
           ` : ''}
 
@@ -1133,7 +1152,7 @@
             </span>
             <span style="color:var(--text-soft)">${ic(t.id, 15)}</span>
           </div>
-          <div class="list-card-meta"><span>${esc(t.desc)}</span></div>
+          <div class="list-card-meta"><span>${escMath(t.desc)}</span></div>
         </button>`;
     }).join('');
 

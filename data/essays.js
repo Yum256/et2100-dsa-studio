@@ -74,7 +74,7 @@ window.DSA_ESSAYS = [
     steps: [
       {
         title: 'Bước 1 — Ý tưởng lập bảng Selection Sort',
-        html: '<p>Lập bảng gồm cột <code>Bước</code>, <code>Min tìm được</code> và trạng thái 6 ô <code>A1..A6</code>. Mỗi bước chọn phần tử nhỏ nhất trong đoạn chưa sắp và đổi chỗ với phần tử đầu đoạn đó.</p>'
+        html: '<p>Lập bảng gồm cột <strong>Bước</strong>, <strong>Min tìm được</strong> và trạng thái 6 ô <code>A1..A6</code>. Mỗi bước chọn phần tử nhỏ nhất trong đoạn chưa sắp và đổi chỗ với phần tử đầu đoạn đó.</p>'
       },
       {
         title: 'Bước 2 — Quy tắc Partition Sort (chốt đầu = 76)',
@@ -154,7 +154,7 @@ window.DSA_ESSAYS = [
       },
       {
         title: 'Bước 3 — Vun Max-Heap trên cây hoàn chỉnh [76, 69, 78, 62, 25, 89]',
-        html: '<p>Đánh số 1..6. Các nút lá 4, 5, 6 (62, 25, 89) đã được vun. Vun từ nút nhánh lớn nhất <code>i = ⌊6/2⌋ = 3</code> về 1:<br>• <strong>Step 1 (i = 3, nút 78)</strong>: con trái là 89 &gt; 78 → đổi 78 ↔ 89 ⇒ <code>[76, 69, 89, 62, 25, 78]</code>.<br>• <strong>Step 2 (i = 2, nút 69)</strong>: con là 62 và 25 đều &lt; 69 → giữ nguyên.<br>• <strong>Step 3 (i = 1, nút 76)</strong>: con là 69 và 89 → đổi 76 ↔ 89 ⇒ <code>[89, 69, 76, 62, 25, 78]</code>. Kiểm tra tiếp tại i = 3 (76 có con trái 78 &gt; 76) → đổi 76 ↔ 78!</p>'
+        html: '<p>Đánh số 1..6. Các nút lá 4, 5, 6 (62, 25, 89) đã được vun. Vun từ nút nhánh lớn nhất <code>i = ⌊6/2⌋ = 3</code> về 1:<br>• <strong>Step 1 (i = 3, nút 78)</strong>: con trái là 89 &gt; 78 → đổi 78 ↔ 89 → <code>[76, 69, 89, 62, 25, 78]</code>.<br>• <strong>Step 2 (i = 2, nút 69)</strong>: con là 62 và 25 đều &lt; 69 → giữ nguyên.<br>• <strong>Step 3 (i = 1, nút 76)</strong>: con là 69 và 89 → đổi 76 ↔ 89 → <code>[89, 69, 76, 62, 25, 78]</code>. Kiểm tra tiếp tại i = 3 (76 có con trái 78 &gt; 76) → đổi 76 ↔ 78!</p>'
       }
     ],
     finalAnswerHtml: `
@@ -181,11 +181,11 @@ window.DSA_ESSAYS = [
       },
       {
         title: 'Bước 2 — Thuật toán Warshall (mẹo OR theo dòng)',
-        html: '<p>Khởi tạo P⁽⁰⁾ = A. Với từng k = 1..4: tìm các dòng i có cột k bằng 1, lấy <strong>Dòng i = Dòng i OR Dòng k</strong>.<br>• k=1: cột 1 toàn 0 → P⁽¹⁾ = P⁽⁰⁾.<br>• k=2: dòng 1 có cột 2 = 1 → Dòng 1 := [0,1,0,0] OR [0,0,1,1] = <strong>[0,1,1,1]</strong>.<br>• k=3, k=4: không làm thay đổi thêm phần tử nào.</p>'
+        html: '<p>Khởi tạo P<sup>(0)</sup> = A. Với từng k = 1..4: tìm các dòng i có cột k bằng 1, lấy <strong>Dòng i = Dòng i OR Dòng k</strong>.<br>• k=1: cột 1 toàn 0 → P<sup>(1)</sup> = P<sup>(0)</sup>.<br>• k=2: dòng 1 có cột 2 = 1 → Dòng 1 := [0,1,0,0] OR [0,0,1,1] = <strong>[0,1,1,1]</strong>.<br>• k=3, k=4: không làm thay đổi thêm phần tử nào.</p>'
       },
       {
         title: 'Bước 3 — Tính lũy thừa ma trận A² và A³',
-        html: '<p>Nhân ma trận số học thường: <code>(A²)[i][j] = Σ A[i][t] · A[t][j]</code> cho biết <strong>số lượng đường đi độ dài 2</strong> từ i đến j; <code>A³ = A² × A</code> cho số đường đi độ dài 3.</p>'
+        html: '<p>Nhân ma trận số học thường: <code>(A<sup>2</sup>)[i][j] = Σ A[i][t] · A[t][j]</code> cho biết <strong>số lượng đường đi độ dài 2</strong> từ i đến j; <code>A<sup>3</sup> = A<sup>2</sup> × A</code> cho số đường đi độ dài 3.</p>'
       }
     ],
     finalAnswerHtml: `
@@ -199,11 +199,11 @@ window.DSA_ESSAYS = [
           <tr><th>4</th><td class="hl-cell">0</td><td>0</td><td>0</td><td>0</td></tr>
         </tbody>
       </table>
-      <p>• Tra <code>P[1][4] = 1</code> ⇒ <strong>Có</strong> đường đi từ 1 đến 4. Tra <code>P[4][1] = 0</code> ⇒ <strong>Không có</strong> đường đi từ 4 đến 1.</p>
-      <p><strong>Ma trận A² và A³:</strong></p>
+      <p>• Tra <code>P[1][4] = 1</code> → <strong>Có</strong> đường đi từ 1 đến 4. Tra <code>P[4][1] = 0</code> → <strong>Không có</strong> đường đi từ 4 đến 1.</p>
+      <p><strong>Ma trận A<sup>2</sup> và A<sup>3</sup>:</strong></p>
       <ul>
-        <li><code>A²</code> có các ô bằng 1 tại: (1,3), (1,4), (2,4) ⇒ có <strong>1 đường đi độ dài 2</strong> từ 1→4 (<code>1→2→4</code>).</li>
-        <li><code>A³</code> chỉ có duy nhất ô <code>A³[1][4] = 1</code> ⇒ có <strong>1 đường đi độ dài 3</strong> từ 1→4 (<code>1→2→3→4</code>).</li>
+        <li><code>A<sup>2</sup></code> có các ô bằng 1 tại: (1,3), (1,4), (2,4) → có <strong>1 đường đi độ dài 2</strong> từ 1→4 (<code>1→2→4</code>).</li>
+        <li><code>A<sup>3</sup></code> chỉ có duy nhất ô <code>A<sup>3</sup>[1][4] = 1</code> → có <strong>1 đường đi độ dài 3</strong> từ 1→4 (<code>1→2→3→4</code>).</li>
       </ul>`
   },
   {
@@ -226,7 +226,7 @@ window.DSA_ESSAYS = [
     finalAnswerHtml: `
       <p><strong>a &amp; b) Bảng băm Nối kết trực tiếp (Separate Chaining):</strong></p>
       <table class="dsa-table full-width">
-        <thead><tr><th>Ô</th><th class="left">H₁(k) = k mod 4</th><th class="left">H₂(k) = k mod 5</th></tr></thead>
+        <thead><tr><th>Ô</th><th class="left">H<sub>1</sub>(k) = k mod 4</th><th class="left">H<sub>2</sub>(k) = k mod 5</th></tr></thead>
         <tbody>
           <tr><td>0</td><td class="left">20 → 60 <em>(đụng độ)</em></td><td class="left">30 → 20 → 60 <em>(dồn cụm 3 khóa!)</em></td></tr>
           <tr><td>1</td><td class="left">9</td><td class="left">11</td></tr>
@@ -247,7 +247,7 @@ window.DSA_ESSAYS = [
     steps: [
       {
         title: 'Bước 1 — Cấp của cây và số con trỏ NULL',
-        html: '<p>A có 3 con (B, C, D); D có 3 con (G, H, I); các nút khác ≤ 2 con ⇒ <strong>cấp d = 3</strong>. Cài trực tiếp cần <code>d + 1 = 4</code> thành phần/nút (1 data + 3 con trỏ). Toàn cây có <code>n = 11</code> nút ⇒ tổng số con trỏ = <code>11 × 3 = 33</code>, chỉ dùng <code>n - 1 = 10</code> liên kết ⇒ lãng phí <strong>23 con trỏ NULL</strong>!</p>'
+        html: '<p>A có 3 con (B, C, D); D có 3 con (G, H, I); các nút khác ≤ 2 con → <strong>cấp d = 3</strong>. Cài trực tiếp cần <code>d + 1 = 4</code> thành phần/nút (1 data + 3 con trỏ). Toàn cây có <code>n = 11</code> nút → tổng số con trỏ = <code>11 × 3 = 33</code>, chỉ dùng <code>n - 1 = 10</code> liên kết → lãng phí <strong>23 con trỏ NULL</strong>!</p>'
       },
       {
         title: 'Bước 2 — Quy tắc chuyển sang Cây nhị phân',
@@ -281,11 +281,11 @@ window.DSA_ESSAYS = [
     steps: [
       {
         title: 'Bước 1 — Tính bán bậc vào ban đầu',
-        html: '<p><code>deg⁻(1) = 0</code>, <code>deg⁻(2) = 1</code>, <code>deg⁻(3) = 1</code>, <code>deg⁻(4) = 2</code>, <code>deg⁻(5) = 1</code>, <code>deg⁻(6) = 2</code>. Hàng đợi ban đầu <code>Q = [1]</code>.</p>'
+        html: '<p><code>deg<sup>-</sup>(1) = 0</code>, <code>deg<sup>-</sup>(2) = 1</code>, <code>deg<sup>-</sup>(3) = 1</code>, <code>deg<sup>-</sup>(4) = 2</code>, <code>deg<sup>-</sup>(5) = 1</code>, <code>deg<sup>-</sup>(6) = 2</code>. Hàng đợi ban đầu <code>Q = [1]</code>.</p>'
       },
       {
         title: 'Bước 2 — Lần lượt xóa đỉnh có deg⁻ = 0',
-        html: '<p>• Lấy <strong>1</strong> → giảm deg⁻(2)=0, deg⁻(3)=0 → Q = [2, 3].<br>• Lấy <strong>2</strong> → giảm deg⁻(4)=1 → Q = [3].<br>• Lấy <strong>3</strong> → giảm deg⁻(4)=0, deg⁻(5)=0 → Q = [4, 5].<br>• Lấy <strong>4</strong> → giảm deg⁻(6)=1 → Q = [5].<br>• Lấy <strong>5</strong> → giảm deg⁻(6)=0 → Q = [6].<br>• Lấy <strong>6</strong> → kết thúc!</p>'
+        html: '<p>• Lấy <strong>1</strong> → giảm deg<sup>-</sup>(2)=0, deg<sup>-</sup>(3)=0 → Q = [2, 3].<br>• Lấy <strong>2</strong> → giảm deg<sup>-</sup>(4)=1 → Q = [3].<br>• Lấy <strong>3</strong> → giảm deg<sup>-</sup>(4)=0, deg<sup>-</sup>(5)=0 → Q = [4, 5].<br>• Lấy <strong>4</strong> → giảm deg<sup>-</sup>(6)=1 → Q = [5].<br>• Lấy <strong>5</strong> → giảm deg<sup>-</sup>(6)=0 → Q = [6].<br>• Lấy <strong>6</strong> → kết thúc!</p>'
       }
     ],
     finalAnswerHtml: `
@@ -319,7 +319,7 @@ window.DSA_ESSAYS = [
       <p><strong>b) Thu được S = [3, 2, 1] (đảo ngược S nhờ FIFO của Q):</strong></p>
       <ol>
         <li>Lặp 3 lần: <code>enQueue(Q, Pop(S))</code> → S rỗng, Q = [1, 2, 3] (đầu Q ở bên phải là 3)</li>
-        <li>Lặp 3 lần: <code>Push(S, deQueue(Q))</code> → Push 3, rồi 2, rồi 1 ⇒ S = [3, 2, 1] (đỉnh là 1).</li>
+        <li>Lặp 3 lần: <code>Push(S, deQueue(Q))</code> → Push 3, rồi 2, rồi 1 → S = [3, 2, 1] (đỉnh là 1).</li>
       </ol>`
   },
   {
@@ -340,8 +340,8 @@ window.DSA_ESSAYS = [
       }
     ],
     finalAnswerHtml: `
-      <p><strong>a) Trộn cuối cùng:</strong> Trộn <code>[1, 4, 6, 9, 10]</code> và <code>[2, 3, 5, 7, 8]</code> ⇒ <code>{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}</code>.</p>
-      <p><strong>b) Độ phức tạp:</strong> Tốt nhất = Trung bình = Xấu nhất = <strong>O(n log n)</strong> (vì luôn chia đôi log₂n mức, mỗi mức trộn O(n)). Không gian phụ: <strong>O(n)</strong>.</p>
+      <p><strong>a) Trộn cuối cùng:</strong> Trộn <code>[1, 4, 6, 9, 10]</code> và <code>[2, 3, 5, 7, 8]</code> → <code>{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}</code>.</p>
+      <p><strong>b) Độ phức tạp:</strong> Tốt nhất = Trung bình = Xấu nhất = <strong>O(n log n)</strong> (vì luôn chia đôi log<sub>2</sub>n mức, mỗi mức trộn O(n)). Không gian phụ: <strong>O(n)</strong>.</p>
       <p><strong>c) Tính ổn định (Stable Sort):</strong> Một thuật toán sắp xếp là <em>ổn định</em> nếu nó bảo toàn thứ tự tương đối ban đầu của các phần tử có giá trị khóa bằng nhau. <strong>Merge Sort LÀ thuật toán ổn định</strong> (khi <code>L[i] == R[j]</code>, ta luôn ưu tiên chọn <code>L[i]</code> từ nửa trái trước).</p>`
   },
   {
@@ -354,7 +354,7 @@ window.DSA_ESSAYS = [
     steps: [
       {
         title: 'Cách 1 (Ngây thơ) — 2 vòng lặp lồng nhau',
-        html: '<p>Duyệt mọi cặp (i, j) với i &lt; j kiểm tra <code>a[i] + a[j] == 0</code> → đúng nhưng chỉ đạt <strong>O(n²)</strong> (ít điểm hơn).</p>'
+        html: '<p>Duyệt mọi cặp (i, j) với i &lt; j kiểm tra <code>a[i] + a[j] == 0</code> → đúng nhưng chỉ đạt <strong>O(n<sup>2</sup>)</strong> (ít điểm hơn).</p>'
       },
       {
         title: 'Cách 2 (Điểm cao) — Sắp xếp + Hai con trỏ (Two Pointers)',
@@ -364,8 +364,8 @@ window.DSA_ESSAYS = [
     finalAnswerHtml: `
       <p><strong>Giải pháp tối ưu nên trình bày khi đi thi:</strong></p>
       <ul>
-        <li><strong>Cách sắp xếp + 2 con trỏ (chuẩn C, không cần thư viện Hash):</strong> Sort O(n log n) + quét 2 đầu O(n) ⇒ Tổng thời gian <strong>O(n log n)</strong>. (Hoặc sort + tìm kiếm nhị phân <code>-a[i]</code> cho các phần tử âm, cũng O(n log n).)</li>
-        <li><strong>Cách Bảng băm (Hash Table):</strong> Duyệt từng <code>x</code>, kiểm tra <code>-x</code> đã có trong Hash Table chưa (O(1) TB), nếu có tăng <code>count</code>, rồi thêm <code>x</code> vào bảng ⇒ Thời gian trung bình <strong>O(n)</strong>, bộ nhớ phụ O(n).</li>
+        <li><strong>Cách sắp xếp + 2 con trỏ (chuẩn C, không cần thư viện Hash):</strong> Sort O(n log n) + quét 2 đầu O(n) → Tổng thời gian <strong>O(n log n)</strong>. (Hoặc sort + tìm kiếm nhị phân <code>-a[i]</code> cho các phần tử âm, cũng O(n log n).)</li>
+        <li><strong>Cách Bảng băm (Hash Table):</strong> Duyệt từng <code>x</code>, kiểm tra <code>-x</code> đã có trong Hash Table chưa (O(1) TB), nếu có tăng <code>count</code>, rồi thêm <code>x</code> vào bảng → Thời gian trung bình <strong>O(n)</strong>, bộ nhớ phụ O(n).</li>
       </ul>`
   },
   {
@@ -432,7 +432,7 @@ window.DSA_ESSAYS = [
       },
       {
         title: 'Bước 2 — Chứng minh độ phức tạp O(n)',
-        html: '<p>Dù có vòng <code>while</code> nằm trong vòng <code>for</code>, mỗi phần tử của mảng chỉ được <code>Push</code> vào Stack đúng <strong>1 lần</strong> và <code>Pop</code> ra tối đa <strong>1 lần</strong> → tổng số thao tác trên Stack ≤ 2n ⇒ <strong>O(n)</strong>!</p>'
+        html: '<p>Dù có vòng <code>while</code> nằm trong vòng <code>for</code>, mỗi phần tử của mảng chỉ được <code>Push</code> vào Stack đúng <strong>1 lần</strong> và <code>Pop</code> ra tối đa <strong>1 lần</strong> → tổng số thao tác trên Stack ≤ 2n → <strong>O(n)</strong>!</p>'
       }
     ],
     finalAnswerHtml: `
@@ -528,7 +528,7 @@ window.DSA_ESSAYS = [
     prompt: 'Cho cây nhị phân sau (Đề 2022.1 Câu 38): Gốc A có con trái B (con trái là C) và con phải D (con trái là E, con phải là F; F có con trái là G; G có con phải là I).\nHãy tính chiều cao h và độ lệch (Balance Factor = h(Left) - h(Right)) của TẤT CẢ các nút, và chỉ rõ những nút nào gây mất cân bằng AVL.',
     visualHtml: `
       <div class="svg-box">
-        <svg viewBox="0 0 320 215" width="320" height="215" font-family="Be Vietnam Pro, sans-serif">
+        <svg viewBox="0 0 320 215" width="320" height="215" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
           <g stroke="#4338ca" stroke-width="1.7">
             <line x1="130" y1="28" x2="75" y2="70"/><line x1="130" y1="28" x2="185" y2="70"/>
             <line x1="75" y1="70" x2="40" y2="112"/>
@@ -577,7 +577,7 @@ window.DSA_ESSAYS = [
     steps: [
       {
         title: 'Bước 1 — Cấu trúc Node đa thức',
-        html: '<p>Mỗi node lưu 3 trường: <code>(heSo, soMu, next)</code>. Ta chỉ cần lưu các số hạng có <strong>hệ số khác 0</strong> (giúp tiết kiệm cực lớn với đa thức thưa kiểu <code>x¹⁰⁰ + 1</code> chỉ cần 2 node!).</p>'
+        html: '<p>Mỗi node lưu 3 trường: <code>(heSo, soMu, next)</code>. Ta chỉ cần lưu các số hạng có <strong>hệ số khác 0</strong> (giúp tiết kiệm cực lớn với đa thức thưa kiểu <code>x<sup>100</sup> + 1</code> chỉ cần 2 node!).</p>'
       },
       {
         title: 'Bước 2 — Biểu thức con trỏ C không bị lỗi NULL',
@@ -587,13 +587,13 @@ window.DSA_ESSAYS = [
     finalAnswerHtml: `
       <p><strong>a) Đa thức bậc N bằng DSLK đơn:</strong></p>
       <ul>
-        <li>Số node: tối thiểu <strong>1 node</strong> (VD chỉ có <code>a·xⁿ</code>), tối đa <strong>N + 1 node</strong> (khi đủ mọi bậc từ N về 0).</li>
-        <li>Đa thức <code>3x³ + 4x² + 1</code> (bỏ qua <code>0x¹</code>) cần <strong>3 node</strong>: <code>[3 | 3] → [4 | 2] → [1 | 0] → NULL</code> (hoặc 4 node nếu lưu cả hệ số 0).</li>
+        <li>Số node: tối thiểu <strong>1 node</strong> (VD chỉ có <code>a·x<sup>n</sup></code>), tối đa <strong>N + 1 node</strong> (khi đủ mọi bậc từ N về 0).</li>
+        <li>Đa thức <code>3x<sup>3</sup> + 4x<sup>2</sup> + 1</code> (bỏ qua <code>0x<sup>1</sup></code>) cần <strong>3 node</strong>: <code>[3 | 3] → [4 | 2] → [1 | 0] → NULL</code> (hoặc 4 node nếu lưu cả hệ số 0).</li>
       </ul>
       <p><strong>b) Câu lệnh ngôn ngữ C:</strong></p>
       <ul>
         <li>Truy cập giá trị phần tử thứ 3 của danh sách <code>l</code>: <code>l->next->next->data</code></li>
-        <li>Kiểm tra <code>B</code> ở trước <code>A</code> 2 vị trí (<code>B → X → A</code>): <code>if (B != NULL &amp;&amp; B->next != NULL &amp;&amp; B->next->next == A)</code> *(nếu hiểu "có 2 node nằm giữa B và A" tức <code>B → X → Y → A</code> thì thêm 1 lần <code>->next</code>)*.</li>
+        <li>Kiểm tra <code>B</code> ở trước <code>A</code> 2 vị trí (<code>B → X → A</code>): <code>if (B != NULL &amp;&amp; B->next != NULL &amp;&amp; B->next->next == A)</code> <em>(nếu hiểu "có 2 node nằm giữa B và A" tức <code>B → X → Y → A</code> thì thêm 1 lần <code>->next</code>)</em>.</li>
       </ul>`
   },
   {
@@ -617,7 +617,7 @@ window.DSA_ESSAYS = [
     steps: [
       {
         title: 'Bước 1 — Duyệt DFS từ A (ưu tiên bảng chữ cái)',
-        html: '<p>Từ A sang B (nhỏ nhất trong B, C, E) → từ B sang D (nhỏ hơn E) → từ D sang C (nhỏ hơn E) → từ C sang E ⇒ <strong>A → B → D → C → E</strong>.</p>'
+        html: '<p>Từ A sang B (nhỏ nhất trong B, C, E) → từ B sang D (nhỏ hơn E) → từ D sang C (nhỏ hơn E) → từ C sang E → <strong>A → B → D → C → E</strong>.</p>'
       },
       {
         title: 'Bước 2 — Chạy Dijkstra từ A',
