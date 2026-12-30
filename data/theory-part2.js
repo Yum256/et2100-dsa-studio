@@ -414,89 +414,350 @@ const SVG_MST_KRUSKAL_PRIM = `
 </svg>
 </div>`;
 
-const SVG_TOPO_DIJKSTRA = `
+const SVG_GRAPH_REPR = `
 <div class="svg-box">
-<svg viewBox="0 0 680 232" width="680" height="232" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
-  <!-- Left: Kahn Topological Sort -->
-  <text x="160" y="18" font-size="12" font-weight="800" fill="#4338ca" text-anchor="middle">Thuật toán Kahn — Xóa dần đỉnh deg<tspan baseline-shift="super" font-size="8.5">-</tspan> = 0</text>
+<svg viewBox="0 0 680 218" width="680" height="218" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <!-- Panel 1: Concrete 4-vertex undirected weighted graph -->
+  <text x="102" y="18" font-size="11.5" font-weight="800" fill="#4338ca" text-anchor="middle">Đồ thị vô hướng 4 đỉnh</text>
+  <g stroke="#4338ca" stroke-width="2">
+    <line x1="48" y1="62" x2="156" y2="62"/>
+    <line x1="48" y1="62" x2="48" y2="156"/>
+    <line x1="156" y1="62" x2="48" y2="156"/>
+    <line x1="156" y1="62" x2="156" y2="156"/>
+    <line x1="48" y1="156" x2="156" y2="156"/>
+  </g>
+  <!-- Edge weights -->
+  <g font-family="'Roboto Mono', Consolas, monospace" font-size="10.5" font-weight="800" text-anchor="middle">
+    <rect x="91" y="45" width="22" height="15" rx="3" fill="#eef2ff"/><text x="102" y="56" fill="#4338ca">4</text>
+    <rect x="24" y="101" width="20" height="15" rx="3" fill="#eef2ff"/><text x="34" y="112" fill="#4338ca">2</text>
+    <rect x="92" y="99" width="20" height="15" rx="3" fill="#fef3c7"/><text x="102" y="110" fill="#b45309">1</text>
+    <rect x="160" y="101" width="20" height="15" rx="3" fill="#eef2ff"/><text x="170" y="112" fill="#4338ca">5</text>
+    <rect x="91" y="159" width="22" height="15" rx="3" fill="#eef2ff"/><text x="102" y="170" fill="#4338ca">8</text>
+  </g>
+  <g stroke="#4338ca" stroke-width="1.8" fill="#ffffff">
+    <circle cx="48" cy="62" r="14"/><circle cx="156" cy="62" r="14"/>
+    <circle cx="48" cy="156" r="14"/><circle cx="156" cy="156" r="14"/>
+  </g>
+  <g font-size="11.5" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#0f172a">
+    <text x="48" y="62">A</text><text x="156" y="62">B</text>
+    <text x="48" y="156">C</text><text x="156" y="156">D</text>
+  </g>
+  <text x="102" y="198" font-size="9.8" fill="#475569" text-anchor="middle">A không nối trực tiếp với D</text>
+
+  <line x1="202" y1="14" x2="202" y2="204" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <!-- Panel 2: Weight Matrix C -->
+  <text x="320" y="18" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">1. Ma trận trọng số C (4×4)</text>
+  <g font-family="'Roboto Mono', Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <!-- Header row & col -->
+    <rect x="224" y="34" width="192" height="24" rx="4" fill="#f1f5f9"/>
+    <text x="278" y="50" font-weight="800" fill="#334155">A</text>
+    <text x="316" y="50" font-weight="800" fill="#334155">B</text>
+    <text x="354" y="50" font-weight="800" fill="#334155">C</text>
+    <text x="392" y="50" font-weight="800" fill="#334155">D</text>
+
+    <!-- Grid lines -->
+    <g stroke="#cbd5e1" stroke-width="1">
+      <rect x="224" y="34" width="192" height="140" rx="4" fill="none"/>
+      <line x1="224" y1="58" x2="416" y2="58"/>
+      <line x1="224" y1="87" x2="416" y2="87"/>
+      <line x1="224" y1="116" x2="416" y2="116"/>
+      <line x1="224" y1="145" x2="416" y2="145"/>
+      <line x1="259" y1="34" x2="259" y2="174"/>
+      <line x1="297" y1="34" x2="297" y2="174"/>
+      <line x1="335" y1="34" x2="335" y2="174"/>
+      <line x1="373" y1="34" x2="373" y2="174"/>
+    </g>
+    <!-- Highlight symmetric edge B-C = 1 -->
+    <rect x="336" y="88" width="36" height="27" fill="#fef3c7"/>
+    <rect x="298" y="117" width="36" height="27" fill="#fef3c7"/>
+
+    <!-- Row A -->
+    <text x="241" y="76" font-weight="800" fill="#334155">A</text>
+    <text x="278" y="76" fill="#94a3b8">∞</text><text x="316" y="76" font-weight="700" fill="#0f766e">4</text><text x="354" y="76" font-weight="700" fill="#0f766e">2</text><text x="392" y="76" fill="#94a3b8">∞</text>
+    <!-- Row B -->
+    <text x="241" y="105" font-weight="800" fill="#334155">B</text>
+    <text x="278" y="105" font-weight="700" fill="#0f766e">4</text><text x="316" y="105" fill="#94a3b8">∞</text><text x="354" y="105" font-weight="800" fill="#b45309">1</text><text x="392" y="105" font-weight="700" fill="#0f766e">5</text>
+    <!-- Row C -->
+    <text x="241" y="134" font-weight="800" fill="#334155">C</text>
+    <text x="278" y="134" font-weight="700" fill="#0f766e">2</text><text x="316" y="134" font-weight="800" fill="#b45309">1</text><text x="354" y="134" fill="#94a3b8">∞</text><text x="392" y="134" font-weight="700" fill="#0f766e">8</text>
+    <!-- Row D -->
+    <text x="241" y="163" font-weight="800" fill="#334155">D</text>
+    <text x="278" y="163" fill="#94a3b8">∞</text><text x="316" y="163" font-weight="700" fill="#0f766e">5</text><text x="354" y="163" font-weight="700" fill="#0f766e">8</text><text x="392" y="163" fill="#94a3b8">∞</text>
+  </g>
+  <text x="320" y="198" font-size="9.6" fill="#0f766e" font-weight="700" text-anchor="middle">Vô hướng → đối xứng: C[B][C] = C[C][B] = 1</text>
+
+  <line x1="436" y1="14" x2="436" y2="204" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <!-- Panel 3: Adjacency List -->
+  <text x="558" y="18" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">2. Danh sách kề (tiết kiệm RAM)</text>
+  <g font-family="'Roboto Mono', Consolas, monospace" font-size="10.2" font-weight="700">
+    <!-- A -->
+    <rect x="452" y="38" width="28" height="24" rx="4" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="466" y="54" fill="#4338ca" text-anchor="middle">A</text>
+    <text x="488" y="54" fill="#64748b">→</text>
+    <rect x="502" y="39" width="48" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="526" y="54" fill="#0f172a" text-anchor="middle">B(4)</text>
+    <text x="557" y="54" fill="#64748b">→</text>
+    <rect x="570" y="39" width="48" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="594" y="54" fill="#0f172a" text-anchor="middle">C(2)</text>
+
+    <!-- B -->
+    <rect x="452" y="72" width="28" height="24" rx="4" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="466" y="88" fill="#4338ca" text-anchor="middle">B</text>
+    <text x="488" y="88" fill="#64748b">→</text>
+    <rect x="502" y="73" width="44" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="524" y="88" fill="#0f172a" text-anchor="middle">A(4)</text>
+    <text x="552" y="88" fill="#64748b">→</text>
+    <rect x="564" y="73" width="44" height="22" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="586" y="88" fill="#b45309" text-anchor="middle">C(1)</text>
+    <text x="614" y="88" fill="#64748b">→</text>
+    <rect x="625" y="73" width="44" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="647" y="88" fill="#0f172a" text-anchor="middle">D(5)</text>
+
+    <!-- C -->
+    <rect x="452" y="106" width="28" height="24" rx="4" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="466" y="122" fill="#4338ca" text-anchor="middle">C</text>
+    <text x="488" y="122" fill="#64748b">→</text>
+    <rect x="502" y="107" width="44" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="524" y="122" fill="#0f172a" text-anchor="middle">A(2)</text>
+    <text x="552" y="122" fill="#64748b">→</text>
+    <rect x="564" y="107" width="44" height="22" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="586" y="122" fill="#b45309" text-anchor="middle">B(1)</text>
+    <text x="614" y="122" fill="#64748b">→</text>
+    <rect x="625" y="107" width="44" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="647" y="122" fill="#0f172a" text-anchor="middle">D(8)</text>
+
+    <!-- D -->
+    <rect x="452" y="140" width="28" height="24" rx="4" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="466" y="156" fill="#4338ca" text-anchor="middle">D</text>
+    <text x="488" y="156" fill="#64748b">→</text>
+    <rect x="502" y="141" width="48" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="526" y="156" fill="#0f172a" text-anchor="middle">B(5)</text>
+    <text x="557" y="156" fill="#64748b">→</text>
+    <rect x="570" y="141" width="48" height="22" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="594" y="156" fill="#0f172a" text-anchor="middle">C(8)</text>
+  </g>
+  <text x="558" y="198" font-size="9.6" fill="#475569" text-anchor="middle">Chỉ lưu hàng xóm thật → O(V + E), không tốn ô ∞</text>
+</svg>
+</div>`;
+
+const SVG_TOPO_KAHN = `
+<div class="svg-box">
+<svg viewBox="0 0 660 192" width="660" height="192" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <text x="195" y="18" font-size="12" font-weight="800" fill="#4338ca" text-anchor="middle">Đồ thị môn học tiên quyết (DAG — 6 đỉnh)</text>
   <!-- Directed edges -->
-  <g stroke="#64748b" stroke-width="1.7">
-    <line x1="56" y1="104" x2="108" y2="66"/><line x1="56" y1="104" x2="108" y2="142"/>
-    <line x1="136" y1="62" x2="188" y2="62"/>
-    <line x1="136" y1="136" x2="188" y2="70"/>
-    <line x1="136" y1="146" x2="188" y2="146"/>
-    <line x1="216" y1="66" x2="266" y2="100"/>
-    <line x1="216" y1="142" x2="266" y2="108"/>
+  <g stroke="#64748b" stroke-width="1.8">
+    <line x1="60" y1="98" x2="128" y2="58"/><line x1="60" y1="98" x2="128" y2="138"/>
+    <line x1="158" y1="54" x2="226" y2="54"/>
+    <line x1="158" y1="132" x2="226" y2="62"/>
+    <line x1="158" y1="142" x2="226" y2="142"/>
+    <line x1="256" y1="58" x2="322" y2="94"/>
+    <line x1="256" y1="138" x2="322" y2="102"/>
   </g>
-  <!-- Arrowheads -->
   <g fill="#64748b">
-    <polygon points="111,64 103,65 107,71"/><polygon points="111,144 107,137 103,143"/>
-    <polygon points="191,62 183,58 183,66"/><polygon points="191,67 183,70 189,75"/>
-    <polygon points="191,146 183,142 183,150"/>
-    <polygon points="269,102 261,99 264,106"/><polygon points="269,106 264,102 261,109"/>
+    <polygon points="131,56 123,57 127,63"/><polygon points="131,140 127,133 123,139"/>
+    <polygon points="229,54 221,50 221,58"/><polygon points="229,59 221,62 227,67"/>
+    <polygon points="229,142 221,138 221,146"/>
+    <polygon points="325,96 317,93 320,100"/><polygon points="325,100 320,96 317,103"/>
   </g>
-  <!-- Nodes colored by peel wave -->
-  <circle cx="44" cy="104" r="14" fill="#0f766e" stroke="#0f766e" stroke-width="1.8"/>
-  <circle cx="122" cy="62" r="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
-  <circle cx="122" cy="146" r="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
-  <circle cx="202" cy="62" r="14" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>
-  <circle cx="202" cy="146" r="14" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>
-  <circle cx="280" cy="104" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
-  <g font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="central">
-    <text x="44" y="104" fill="#ffffff">1</text>
-    <text x="122" y="62" fill="#0f172a">2</text><text x="122" y="146" fill="#0f172a">3</text>
-    <text x="202" y="62" fill="#0f172a">4</text><text x="202" y="146" fill="#0f172a">5</text>
-    <text x="280" y="104" fill="#0f172a">6</text>
+  <!-- Nodes colored by wave -->
+  <circle cx="46" cy="98" r="15" fill="#0f766e" stroke="#0f766e" stroke-width="1.8"/>
+  <circle cx="144" cy="54" r="15" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+  <circle cx="144" cy="142" r="15" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+  <circle cx="242" cy="54" r="15" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>
+  <circle cx="242" cy="142" r="15" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>
+  <circle cx="338" cy="98" r="15" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <g font-size="11.5" font-weight="800" text-anchor="middle" dominant-baseline="central">
+    <text x="46" y="98" fill="#ffffff">1</text>
+    <text x="144" y="54" fill="#0f172a">2</text><text x="144" y="142" fill="#0f172a">3</text>
+    <text x="242" y="54" fill="#0f172a">4</text><text x="242" y="142" fill="#0f172a">5</text>
+    <text x="338" y="98" fill="#0f172a">6</text>
   </g>
-  <!-- Initial in-degree badges -->
   <g font-family="'Roboto Mono', Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle">
-    <text x="44" y="129" fill="#0f766e">deg=0</text>
-    <text x="122" y="42" fill="#475569">deg=1</text><text x="122" y="170" fill="#475569">deg=1</text>
-    <text x="202" y="42" fill="#475569">deg=2</text><text x="202" y="170" fill="#475569">deg=1</text>
-    <text x="280" y="129" fill="#b45309">deg=2</text>
+    <text x="46" y="124" fill="#0f766e">vào=0</text>
+    <text x="144" y="32" fill="#475569">vào=1</text><text x="144" y="168" fill="#475569">vào=1</text>
+    <text x="242" y="32" fill="#475569">vào=2</text><text x="242" y="168" fill="#475569">vào=1</text>
+    <text x="338" y="124" fill="#b45309">vào=2</text>
   </g>
-  <text x="160" y="196" font-size="10.5" font-weight="700" fill="#4338ca" text-anchor="middle">Bóc từng lớp: 1 → 2, 3 → 4, 5 → 6</text>
-  <text x="160" y="212" font-size="9.8" fill="#475569" text-anchor="middle">Nếu bị kẹt (không đỉnh nào deg=0) → có chu trình!</text>
 
-  <line x1="326" y1="14" x2="326" y2="218" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <line x1="382" y1="14" x2="382" y2="178" stroke="#cbd5e1" stroke-dasharray="4 4"/>
 
-  <!-- Right: Dijkstra Relaxation & k=T guarantee -->
-  <text x="494" y="18" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">Dijkstra — Chốt k = T &amp; Cập nhật (d, p)</text>
-  <!-- Settled set S (k=T) -->
-  <rect x="342" y="38" width="126" height="122" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 3"/>
-  <text x="405" y="54" font-size="9.5" font-weight="800" fill="#0f766e" text-anchor="middle">Đã chốt (k = T)</text>
+  <!-- Right: 3-step visual rule -->
+  <text x="520" y="18" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">Cách đếm &amp; bóc từng lớp</text>
+  <rect x="400" y="32" width="244" height="142" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-size="10.5" fill="#334155">
+    <text x="414" y="53"><tspan font-weight="800" fill="#0f766e">B1.</tspan> Đếm mũi tên CHỈ VÀO từng đỉnh</text>
+    <text x="434" y="68" font-size="9.8" fill="#64748b">(đó chính là bán bậc vào deg<tspan baseline-shift="super" font-size="8">-</tspan>)</text>
+    <text x="414" y="91"><tspan font-weight="800" fill="#4338ca">B2.</tspan> Đỉnh nào deg<tspan baseline-shift="super" font-size="8">-</tspan> = 0 → cho vào Q</text>
+    <text x="414" y="114"><tspan font-weight="800" fill="#b45309">B3.</tspan> Lấy u ra khỏi Q → ghi kết quả,</text>
+    <text x="434" y="129" font-size="9.8" fill="#64748b">giảm deg<tspan baseline-shift="super" font-size="8">-</tspan> các đỉnh u trỏ tới đi 1!</text>
+    <text x="414" y="156" font-weight="700" fill="#0f766e">Đợt xóa: 1 → 2, 3 → 4, 5 → 6</text>
+  </g>
+</svg>
+</div>`;
 
-  <!-- Edges -->
-  <line x1="376" y1="104" x2="432" y2="104" stroke="#0f766e" stroke-width="2.2"/>
-  <line x1="448" y1="98" x2="546" y2="66" stroke="#15803d" stroke-width="2.4"/>
-  <polygon points="550,65 541,64 544,71" fill="#15803d"/>
-  <line x1="448" y1="112" x2="546" y2="144" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4 2"/>
-  <polygon points="550,145 544,139 541,146" fill="#b91c1c"/>
+const SVG_WARSHALL_DEMO = `
+<div class="svg-box">
+<svg viewBox="0 0 680 222" width="680" height="222" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <!-- Panel 1: 4-node DAG -->
+  <text x="86" y="18" font-size="11.5" font-weight="800" fill="#4338ca" text-anchor="middle">Đồ thị có hướng</text>
+  <g stroke="#4338ca" stroke-width="1.9">
+    <line x1="48" y1="66" x2="112" y2="66"/>
+    <line x1="126" y1="80" x2="126" y2="138"/>
+    <line x1="115" y1="76" x2="50" y2="142"/>
+    <line x1="56" y1="154" x2="112" y2="154"/>
+  </g>
+  <g fill="#4338ca">
+    <polygon points="114,66 106,62 106,70"/>
+    <polygon points="126,141 122,133 130,133"/>
+    <polygon points="48,144 56,141 51,136"/>
+    <polygon points="114,154 106,150 106,158"/>
+  </g>
+  <g stroke="#4338ca" stroke-width="1.8" fill="#eef2ff">
+    <circle cx="38" cy="66" r="14"/><circle cx="126" cy="66" r="14"/>
+    <circle cx="38" cy="154" r="14"/><circle cx="126" cy="154" r="14"/>
+  </g>
+  <g font-size="11.5" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#0f172a">
+    <text x="38" y="66">1</text><text x="126" y="66">2</text>
+    <text x="38" y="154">3</text><text x="126" y="154">4</text>
+  </g>
+  <text x="86" y="190" font-size="9.5" fill="#475569" text-anchor="middle">1→2, 2→3, 2→4, 3→4</text>
+  <text x="86" y="205" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">Đi nhờ qua 2: 1→3, 1→4!</text>
 
+  <line x1="168" y1="14" x2="168" y2="210" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <!-- Panel 2: Matrix A = P(0) highlighting col 2 & row 2 -->
+  <text x="288" y="18" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="middle">Bước k = 2: Soi CỘT 2, OR với HÀNG 2</text>
+  <g font-family="'Roboto Mono', Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <!-- Highlight Column 2 (amber) and Row 2 (teal) -->
+    <rect x="266" y="58" width="36" height="108" fill="#fef3c7" fill-opacity="0.7"/>
+    <rect x="230" y="85" width="144" height="27" fill="#ccfbf1" fill-opacity="0.75"/>
+    <rect x="194" y="34" width="180" height="24" fill="#f1f5f9"/>
+
+    <g stroke="#cbd5e1" stroke-width="1" fill="none">
+      <rect x="194" y="34" width="180" height="132" rx="4"/>
+      <line x1="194" y1="58" x2="374" y2="58"/>
+      <line x1="194" y1="85" x2="374" y2="85"/>
+      <line x1="194" y1="112" x2="374" y2="112"/>
+      <line x1="194" y1="139" x2="374" y2="139"/>
+      <line x1="230" y1="34" x2="230" y2="166"/>
+      <line x1="266" y1="34" x2="266" y2="166"/>
+      <line x1="302" y1="34" x2="302" y2="166"/>
+      <line x1="338" y1="34" x2="338" y2="166"/>
+    </g>
+    <!-- Headers -->
+    <text x="212" y="50" font-weight="800" fill="#475569">A</text>
+    <text x="248" y="50" font-weight="800" fill="#334155">1</text>
+    <text x="284" y="50" font-weight="800" fill="#b45309">2*</text>
+    <text x="320" y="50" font-weight="800" fill="#334155">3</text>
+    <text x="356" y="50" font-weight="800" fill="#334155">4</text>
+    <!-- Row 1 -->
+    <text x="212" y="75" font-weight="800" fill="#b45309">1</text>
+    <text x="248" y="75" fill="#64748b">0</text><text x="284" y="75" font-weight="800" fill="#b45309">1</text><text x="320" y="75" fill="#64748b">0</text><text x="356" y="75" fill="#64748b">0</text>
+    <!-- Row 2 -->
+    <text x="212" y="102" font-weight="800" fill="#0f766e">2*</text>
+    <text x="248" y="102" fill="#0f766e">0</text><text x="284" y="102" fill="#0f766e">0</text><text x="320" y="102" font-weight="800" fill="#0f766e">1</text><text x="356" y="102" font-weight="800" fill="#0f766e">1</text>
+    <!-- Row 3 -->
+    <text x="212" y="129" font-weight="800" fill="#334155">3</text>
+    <text x="248" y="129" fill="#64748b">0</text><text x="284" y="129" fill="#64748b">0</text><text x="320" y="129" fill="#64748b">0</text><text x="356" y="129" font-weight="700" fill="#0f172a">1</text>
+    <!-- Row 4 -->
+    <text x="212" y="156" font-weight="800" fill="#334155">4</text>
+    <text x="248" y="156" fill="#64748b">0</text><text x="284" y="156" fill="#64748b">0</text><text x="320" y="156" fill="#64748b">0</text><text x="356" y="156" fill="#64748b">0</text>
+  </g>
+  <text x="284" y="186" font-size="9.6" font-weight="700" fill="#b45309" text-anchor="middle">Cột 2 có số 1 ở Hàng 1!</text>
+  <text x="284" y="201" font-size="9.6" font-family="'Roboto Mono', Consolas, monospace" fill="#0f766e" text-anchor="middle">H1 = [0,1,0,0] OR [0,0,1,1]</text>
+
+  <!-- Arrow -->
+  <line x1="392" y1="100" x2="432" y2="100" stroke="#0f766e" stroke-width="2.2"/>
+  <polygon points="437,100 429,95 429,105" fill="#0f766e"/>
+  <text x="412" y="88" font-size="9.5" font-weight="800" fill="#0f766e" text-anchor="middle">OR</text>
+
+  <!-- Panel 3: Resulting Path Matrix P -->
+  <text x="556" y="18" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">Ma trận đường đi P sau Warshall</text>
+  <g font-family="'Roboto Mono', Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <rect x="458" y="34" width="196" height="24" fill="#f1f5f9"/>
+    <!-- Highlight newly discovered 1s at (1,3) and (1,4) -->
+    <rect x="574" y="58" width="40" height="27" fill="#dcfce7"/>
+    <rect x="614" y="58" width="40" height="27" fill="#dcfce7"/>
+
+    <g stroke="#cbd5e1" stroke-width="1" fill="none">
+      <rect x="458" y="34" width="196" height="132" rx="4"/>
+      <line x1="458" y1="58" x2="654" y2="58"/>
+      <line x1="458" y1="85" x2="654" y2="85"/>
+      <line x1="458" y1="112" x2="654" y2="112"/>
+      <line x1="458" y1="139" x2="654" y2="139"/>
+      <line x1="494" y1="34" x2="494" y2="166"/>
+      <line x1="534" y1="34" x2="534" y2="166"/>
+      <line x1="574" y1="34" x2="574" y2="166"/>
+      <line x1="614" y1="34" x2="614" y2="166"/>
+    </g>
+    <text x="476" y="50" font-weight="800" fill="#0f766e">P</text>
+    <text x="514" y="50" font-weight="800" fill="#334155">1</text><text x="554" y="50" font-weight="800" fill="#334155">2</text><text x="594" y="50" font-weight="800" fill="#334155">3</text><text x="634" y="50" font-weight="800" fill="#334155">4</text>
+    <!-- Row 1 -->
+    <text x="476" y="75" font-weight="800" fill="#0f766e">1</text>
+    <text x="514" y="75" fill="#64748b">0</text><text x="554" y="75" font-weight="700" fill="#0f172a">1</text><text x="594" y="75" font-weight="800" fill="#15803d">1*</text><text x="634" y="75" font-weight="800" fill="#15803d">1*</text>
+    <!-- Row 2 -->
+    <text x="476" y="102" font-weight="800" fill="#334155">2</text>
+    <text x="514" y="102" fill="#64748b">0</text><text x="554" y="102" fill="#64748b">0</text><text x="594" y="102" font-weight="700" fill="#0f172a">1</text><text x="634" y="102" font-weight="700" fill="#0f172a">1</text>
+    <!-- Row 3 -->
+    <text x="476" y="129" font-weight="800" fill="#334155">3</text>
+    <text x="514" y="129" fill="#64748b">0</text><text x="554" y="129" fill="#64748b">0</text><text x="594" y="129" fill="#64748b">0</text><text x="634" y="129" font-weight="700" fill="#0f172a">1</text>
+    <!-- Row 4 -->
+    <text x="476" y="156" font-weight="800" fill="#334155">4</text>
+    <text x="514" y="156" fill="#64748b">0</text><text x="554" y="156" fill="#64748b">0</text><text x="594" y="156" fill="#64748b">0</text><text x="634" y="156" fill="#64748b">0</text>
+  </g>
+  <text x="556" y="186" font-size="9.6" font-weight="700" fill="#15803d" text-anchor="middle">P[1][4] = 1 → Có đường 1 → 4!</text>
+  <text x="556" y="201" font-size="9.6" fill="#b91c1c" text-anchor="middle">P[4][1] = 0 → KHÔNG có đường 4 → 1</text>
+</svg>
+</div>`;
+
+const SVG_DIJKSTRA_4NODE = `
+<div class="svg-box">
+<svg viewBox="0 0 680 218" width="680" height="218" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <!-- Left: 4-vertex Dijkstra demo graph -->
+  <text x="155" y="18" font-size="12" font-weight="800" fill="#4338ca" text-anchor="middle">Đồ thị mẫu Dijkstra (xuất phát từ A)</text>
+  <!-- Non-shortest edges -->
+  <line x1="64" y1="108" x2="156" y2="164" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="156" y1="54" x2="252" y2="108" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <!-- Shortest-path tree edges A->B->C->D -->
+  <g stroke="#0f766e" stroke-width="3">
+    <line x1="64" y1="108" x2="156" y2="54"/>
+    <line x1="156" y1="54" x2="156" y2="164"/>
+    <line x1="156" y1="164" x2="252" y2="108"/>
+  </g>
+  <!-- Edge weights -->
+  <g font-family="'Roboto Mono', Consolas, monospace" font-size="11" font-weight="800" text-anchor="middle">
+    <rect x="94" y="64" width="24" height="17" rx="4" fill="#ccfbf1"/><text x="106" y="76" fill="#0f766e">2</text>
+    <rect x="94" y="136" width="24" height="17" rx="4" fill="#f1f5f9"/><text x="106" y="148" fill="#64748b">5</text>
+    <rect x="163" y="100" width="24" height="17" rx="4" fill="#ccfbf1"/><text x="175" y="112" fill="#0f766e">1</text>
+    <rect x="198" y="64" width="24" height="17" rx="4" fill="#f1f5f9"/><text x="210" y="76" fill="#64748b">6</text>
+    <rect x="198" y="136" width="24" height="17" rx="4" fill="#ccfbf1"/><text x="210" y="148" fill="#0f766e">3</text>
+  </g>
   <!-- Nodes -->
-  <circle cx="364" cy="104" r="14" fill="#0f766e"/>
-  <circle cx="436" cy="104" r="15" fill="#4338ca"/>
-  <circle cx="564" cy="64" r="15" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-  <circle cx="564" cy="146" r="15" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
-  <g font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="central">
-    <text x="364" y="104" fill="#ffffff">s</text>
-    <text x="436" y="104" fill="#ffffff">u</text>
-    <text x="564" y="64" fill="#15803d">v1</text>
-    <text x="564" y="146" fill="#b91c1c">v2</text>
+  <circle cx="64" cy="108" r="16" fill="#4338ca" stroke="#3730a3" stroke-width="2"/>
+  <circle cx="156" cy="54" r="16" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="156" cy="164" r="16" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="252" cy="108" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <g font-size="12" font-weight="800" text-anchor="middle" dominant-baseline="central">
+    <text x="64" y="108" fill="#ffffff">A</text>
+    <text x="156" y="54" fill="#0f172a">B</text>
+    <text x="156" y="164" fill="#0f172a">C</text>
+    <text x="252" y="108" fill="#b45309">D</text>
   </g>
-  <!-- Edge weights & updates -->
-  <g font-family="'Roboto Mono', Consolas, monospace" font-size="9.5" font-weight="700">
-    <text x="400" y="96" fill="#0f766e" text-anchor="middle">2</text>
-    <text x="436" y="130" fill="#4338ca" text-anchor="middle">d=2 (min)</text>
-    <text x="498" y="72" fill="#15803d" text-anchor="middle">w = 2</text>
-    <text x="498" y="140" fill="#b91c1c" text-anchor="middle">w = 6</text>
-    <text x="586" y="60" fill="#15803d">2+2=4 &lt; ∞</text>
-    <text x="586" y="74" fill="#15803d">→ (4, u)</text>
-    <text x="586" y="142" fill="#b91c1c">2+6=8 &gt; 4</text>
-    <text x="586" y="156" fill="#64748b">→ giữ (4, s)</text>
+  <text x="155" y="200" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">Đi vòng A → B → C → D (= 6) rẻ hơn đi thẳng!</text>
+
+  <line x1="308" y1="14" x2="308" y2="206" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <!-- Right: Decoding (d, p, k) -->
+  <text x="494" y="18" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">Giải mã bộ 3 cột (d, p, k) trong đề ET2100</text>
+  <g font-size="10.8">
+    <rect x="328" y="32" width="334" height="44" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="342" y="50" font-weight="800" fill="#4338ca">d (distance)</text>
+    <text x="430" y="50" fill="#334155">= Tổng khoảng cách ngắn nhất tạm biết từ A.</text>
+    <text x="342" y="67" font-size="9.8" fill="#64748b">Ban đầu: đỉnh xuất phát A = 0, mọi đỉnh khác = ∞.</text>
+
+    <rect x="328" y="84" width="334" height="44" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="342" y="102" font-weight="800" fill="#b45309">p (previous)</text>
+    <text x="430" y="102" fill="#334155">= Đỉnh đứng NGAY TRƯỚC để đi tới đỉnh này.</text>
+    <text x="342" y="119" font-size="9.8" fill="#64748b">Cứ cập nhật được d nhỏ hơn là phải đổi luôn p = đỉnh vừa chốt!</text>
+
+    <rect x="328" y="136" width="334" height="44" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="342" y="154" font-weight="800" fill="#0f766e">k (known)</text>
+    <text x="430" y="154" fill="#334155">= Trạng thái chốt: F (chưa chốt) / T (đã chốt).</text>
+    <text x="342" y="171" font-size="9.8" fill="#0f766e">Đã chuyển sang T ở bước nào → các dòng dưới BỎ TRỐNG (—)!</text>
   </g>
-  <text x="494" y="196" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">Vì mọi cạnh w ≥ 0: đường vòng luôn ≥ d[u] → chốt u an toàn!</text>
-  <text x="494" y="212" font-size="9.8" fill="#475569" text-anchor="middle">Cập nhật cả d[v] lẫn p[v] = u mỗi khi tìm được đường ngắn hơn!</text>
+  <text x="494" y="200" font-size="10.2" font-weight="700" fill="#4338ca" text-anchor="middle">Lặp: Chọn d nhỏ nhất (k=F) → Chốt T → Thư giãn hàng xóm!</text>
 </svg>
 </div>`;
 
@@ -727,64 +988,221 @@ window.DSA_THEORY_DEEP.searching = {
 
 window.DSA_THEORY_DEEP.graphs = {
   essence: `
-    <p><strong>Bản chất của Đồ thị G = (V, E):</strong> Là cấu trúc tổng quát nhất trong môn học (cả DSLK và Cây thực chất đều là trường hợp đặc biệt của Đồ thị!). Bất cứ thứ gì có <em>đối tượng (đỉnh V)</em> và <em>mối liên hệ (cạnh/cung E)</em> — bản đồ đường đi, mạng máy tính, môn học tiên quyết — đều là Đồ thị.</p>
-    <p><strong>Phần Đồ thị trong đề cương KHÔNG yêu cầu viết code, chỉ yêu cầu hiểu bản chất &amp; thành thạo chạy tay / lập bảng!</strong></p>
+    <p><strong>Đồ thị G = (V, E) là gì cho dễ hình dung?</strong> Hãy nghĩ đơn giản nó là một <strong>tấm bản đồ</strong>: các <strong>đỉnh (V)</strong> là các địa điểm (nhà, trường, ngã tư), còn các <strong>cạnh/cung (E)</strong> là các con đường nối giữa chúng (có thể 2 chiều = <em>vô hướng</em>, hoặc 1 chiều = <em>có hướng</em>; có ghi chiều dài/giá tiền = <em>có trọng số</em>).</p>
+    <p><strong>Tin vui khi ôn thi ET2100:</strong> Đề cương <strong>KHÔNG yêu cầu viết code C phần Đồ thị</strong> — bạn chỉ cần hiểu bản chất và biết <strong>cách kẻ đúng 6 mẫu bảng chạy tay</strong> dưới đây là ăn trọn điểm cả trắc nghiệm lẫn tự luận!</p>
   `,
   mechanics: `
-    <h4>1. Chọn cách lưu đồ thị: Ma trận kề vs Danh sách kề</h4>
+    <h4>1. Cách lưu đồ thị thành Ma trận &amp; Danh sách kề (Nhìn hình → Viết bảng)</h4>
+    <p>Để máy tính hiểu được tấm bản đồ, ta đổi hình vẽ thành bảng số (Ma trận) hoặc danh sách hàng xóm (Danh sách kề):</p>
+    ${SVG_GRAPH_REPR}
     <ul>
-      <li><strong>Ma trận đỉnh kề A (n × n):</strong> Kẻ bảng 2 chiều, có cạnh thì điền <code>1</code>, không thì <code>0</code>. Hỏi "u có nối v không?" nhìn 1 ô <code>A[u][v]</code> ra ngay trong <strong>O(1)</strong>. Nhược điểm: luôn tốn <strong>O(V<sup>2</sup>)</strong> ô nhớ → nếu có 10.000 đỉnh mà chỉ có 20.000 cạnh (<em>đồ thị thưa</em>), gần 100 triệu ô toàn số 0 cực lãng phí!</li>
-      <li><strong>Ma trận cạnh kề / trọng số C:</strong> Chỉ dùng cho <strong>đồ thị có trọng số</strong>, ô <code>C[i][j]</code> ghi thẳng trọng số <code>w(i, j)</code> (không có cạnh ghi <code>θ</code> hoặc <code>∞</code>).</li>
-      <li><strong>Danh sách kề:</strong> Mỗi đỉnh chỉ giữ 1 DSLK ghi đúng những hàng xóm nối trực tiếp với nó → bộ nhớ chỉ tốn <strong>O(V + E)</strong>, cực lý tưởng cho <strong>đồ thị thưa</strong>! Nhược điểm: muốn kiểm tra có cạnh (u, v) phải quét danh sách hàng xóm của u tốn tối đa <strong>O(V)</strong>.</li>
+      <li><strong>Ma trận đỉnh kề A (0 và 1):</strong> Dùng cho đồ thị <em>không trọng số</em> — có cạnh nối <code>i</code> và <code>j</code> thì điền <code>1</code>, không có điền <code>0</code>. Hỏi "<code>u</code> có nối <code>v</code> không?" tra 1 ô <code>A[u][v]</code> ra ngay trong <strong>O(1)</strong>.</li>
+      <li><strong>Ma trận trọng số C (ghi w và ∞):</strong> Giống hệt ma trận trên nhưng thay số <code>1</code> bằng trọng số cạnh <code>w(i, j)</code>, không có cạnh ghi <code>∞</code> (hoặc <code>θ</code> trong đề ET2100). Nếu đồ thị <em>vô hướng</em>, ma trận luôn <strong>đối xứng</strong> qua đường chéo chính (<code>C[i][j] = C[j][i]</code>).</li>
+      <li><strong>Danh sách kề (Adjacency List):</strong> Mỗi đỉnh giữ 1 DSLK chỉ liệt kê đúng các hàng xóm nối trực tiếp với nó → tốn <strong>O(V + E)</strong> bộ nhớ (cực tiết kiệm cho <em>đồ thị thưa</em>, tránh lãng phí hàng triệu ô <code>0</code> / <code>∞</code> của ma trận <strong>O(V<sup>2</sup>)</strong>).</li>
     </ul>
 
-    <h4>2. Bản chất BFS vs DFS</h4>
+    <h4>2. Duyệt BFS &amp; DFS — Cách kẻ bảng Queue / Stack không bao giờ nhầm thứ tự</h4>
     ${SVG_BFS_VS_DFS}
-    <ul>
-      <li><strong>BFS (dùng Queue):</strong> Loang từng lớp khoảng cách 1, 2, 3... Do đó lần đầu chạm tới đỉnh nào chắc chắn đó là <strong>đường đi ít cạnh nhất</strong> (ứng dụng bài lưới 2D Đề 2016 Câu 8!).</li>
-      <li><strong>DFS (dùng Stack / Đệ quy):</strong> Đâm sâu kịch đường rồi quay lui (ứng dụng kiểm tra chu trình, tìm thành phần liên thông, sắp xếp Topo).</li>
-    </ul>
+    <p><strong>Ví dụ chạy tay trên đúng đồ thị 5 đỉnh ở hình trên</strong> (<code>A</code> nối <code>B, C</code>; <code>B</code> nối <code>D</code>; <code>C</code> nối <code>E</code>; bắt đầu từ <code>A</code>, ưu tiên chữ cái nhỏ trước):</p>
+    <div class="table-scroll">
+      <table class="dsa-table full-width compact">
+        <thead>
+          <tr><th>Bước</th><th>BFS — Lấy ở ĐẦU Queue</th><th class="left">Hàng xóm chưa thăm → đẩy CUỐI Queue</th><th>Queue sau bước</th><th class="left">Thứ tự thăm BFS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>Khởi tạo tại <strong>A</strong></td><td class="left">Đánh dấu đã thăm A, đẩy A vào Queue</td><td><code>[A]</code></td><td class="left">A</td></tr>
+          <tr><td>1</td><td class="fixed-cell">Lấy <strong>A</strong></td><td class="left">Kề A có <strong>B, C</strong> → đánh dấu &amp; đẩy cuối</td><td><code>[B, C]</code></td><td class="left">A, B, C</td></tr>
+          <tr><td>2</td><td class="fixed-cell">Lấy <strong>B</strong></td><td class="left">Kề B còn <strong>D</strong> → đánh dấu &amp; đẩy cuối</td><td><code>[C, D]</code></td><td class="left">A, B, C, D</td></tr>
+          <tr><td>3</td><td class="fixed-cell">Lấy <strong>C</strong></td><td class="left">Kề C còn <strong>E</strong> → đánh dấu &amp; đẩy cuối</td><td><code>[D, E]</code></td><td class="left">A, B, C, D, E</td></tr>
+          <tr><td>4–5</td><td>Lấy D, rồi E</td><td class="left">Không còn hàng xóm mới → Queue rỗng (Dừng!)</td><td><code>[]</code></td><td class="left"><strong>A → B → C → D → E</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="step-guide">
+      <div class="step-guide-title">Mẹo chạy tay nhanh DFS (không cần kẻ bảng dài):</div>
+      <ul>
+        <li>Từ đỉnh đang đứng, cứ nhảy ngay sang <strong>1 hàng xóm chưa thăm nhỏ nhất</strong> (A→Z hoặc 1→n): <code>A → B → D</code>.</li>
+        <li>Tới <code>D</code> hết đường (cụt) → <strong>lùi lại <code>B</code></strong> (hết hàng xóm) → <strong>lùi lại <code>A</code></strong> (còn <code>C</code> chưa thăm!) → đi tiếp <code>C → E</code>. Kết quả DFS: <strong><code>A → B → D → C → E</code></strong>!</li>
+        <li><strong>Nhớ bản chất:</strong> BFS dùng <strong>Queue</strong> (loang theo lớp → tìm đường <em>ít cạnh nhất</em>); DFS dùng <strong>Stack / Đệ quy</strong> (đâm sâu kịch đường rồi quay lui).</li>
+      </ul>
+    </div>
 
-    <h4>3. Cây khung cực tiểu (MST — Kruskal vs Prim)</h4>
-    <p><strong>Bài toán đời thực:</strong> Có <code>n</code> thành phố, cần nối dây cáp sao cho mọi thành phố thông nhau với <strong>tổng chiều dài dây nhỏ nhất</strong>. Mạng lưới tối ưu chắc chắn không có vòng khép kín thừa (vì cắt 1 cạnh trong vòng vẫn thông mà rẻ hơn!) → luôn có đúng <strong><code>n - 1</code> cạnh</strong>!</p>
-    <ul>
-      <li><strong>Kruskal (nhìn toàn cục theo cạnh):</strong> Xếp tất cả cạnh từ rẻ → đắt; nhặt từng cạnh bỏ vào nếu nó <em>không tạo chu trình</em> (kiểm tra cực nhanh bằng cấu trúc <strong>Disjoint Set / Union-Find</strong>); đủ <code>n - 1</code> cạnh thì dừng.</li>
-      <li><strong>Prim (mở rộng vết loang từ 1 đỉnh):</strong> Chọn 1 đỉnh gốc bất kỳ (vùng đã có điện). Mỗi bước chọn cạnh <strong>rẻ nhất nối 1 đỉnh trong vùng với 1 đỉnh ngoài vùng</strong> để mở rộng vùng lên cho tới khi phủ đủ <code>n</code> đỉnh.</li>
-    </ul>
+    <h4>3. Cây khung cực tiểu (MST) — Cách lập bảng Kruskal &amp; bảng Prim</h4>
+    <p><strong>Hình dung đời thực:</strong> Cần kéo dây cáp nối thông <strong>tất cả <code>n</code> đỉnh</strong> với tổng chiều dài dây nhỏ nhất (không tạo vòng tròn thừa → kết quả luôn có đúng <strong><code>n - 1</code> cạnh</strong>). Xem đồ thị 5 đỉnh (<code>n = 5</code> → cần chọn đúng <code>4</code> cạnh) dưới đây:</p>
     ${SVG_MST_KRUSKAL_PRIM}
 
-    <h4>4. Sắp xếp Topo (Thuật toán Kahn)</h4>
-    <p><strong>Hình dung:</strong> Xếp thứ tự học các môn đại học có điều kiện tiên quyết (cung <code>A → B</code> nghĩa là phải học A trước B). Môn nào không cần học môn nào trước (bán bậc vào <code>deg<sup>-</sup> = 0</code>) thì học ngay → học xong gạch bỏ môn đó (giảm <code>deg<sup>-</sup></code> của các môn đứng sau nó đi 1). Lặp lại tới hết! Nếu bị kẹt (còn môn mà chẳng môn nào có <code>deg<sup>-</sup> = 0</code>) nghĩa là bị <strong>vòng tròn tiên quyết (có chu trình)</strong> → không có thứ tự Topo!</p>
+    <p><strong>Cách lập bảng Kruskal (3 bước cố định):</strong> (1) Xếp toàn bộ cạnh theo trọng số <em>tăng dần</em>; (2) Xét từng dòng — nếu thêm cạnh đó <em>không tạo chu trình</em> với các cạnh đã chọn thì <strong>CHỌN</strong>, ngược lại <strong>BỎ</strong>; (3) Đủ <code>n - 1 = 4</code> cạnh thì dừng ngay!</p>
+    <div class="table-scroll">
+      <table class="dsa-table full-width compact">
+        <thead>
+          <tr><th>STT</th><th>Cạnh xét</th><th>Trọng số</th><th>Tạo chu trình?</th><th>Quyết định</th><th>Số cạnh đã chọn</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>B – C</strong></td><td>1</td><td>Không</td><td class="fixed-cell">CHỌN</td><td>1 / 4</td></tr>
+          <tr><td>2</td><td><strong>A – B</strong></td><td>2</td><td>Không</td><td class="fixed-cell">CHỌN</td><td>2 / 4</td></tr>
+          <tr><td>3</td><td><strong>D – E</strong></td><td>2</td><td>Không</td><td class="fixed-cell">CHỌN</td><td>3 / 4</td></tr>
+          <tr><td>4</td><td><strong>C – D</strong></td><td>3</td><td>Không</td><td class="fixed-cell">CHỌN</td><td class="fixed-cell">4 / 4 (Đủ → Dừng!)</td></tr>
+          <tr><td>5</td><td>A – D</td><td>4</td><td>Có (A-B-C-D-A)</td><td class="warn-cell">BỎ</td><td class="muted-cell">—</td></tr>
+          <tr><td>6</td><td>B – D</td><td>5</td><td>Có (B-C-D-B)</td><td class="warn-cell">BỎ</td><td class="muted-cell">—</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <h4>5. Bản chất 3 bài toán Tìm đường trọng tâm</h4>
-    <ul>
-      <li><strong>Ma trận lũy thừa <code>A<sup>d</sup></code> (kiểm tra đường đi ĐỘ DÀI ĐÚNG BẰNG d):</strong>
-        <br><em>Tại sao nhân ma trận kề lại đếm được đường đi?</em> Xét công thức nhân ma trận <code>(A<sup>2</sup>)[i][j] = Σ A[i][k] · A[k][j]</code>. Tích <code>A[i][k]·A[k][j]</code> bằng 1 khi và chỉ khi <em>vừa có cung i→k vừa có cung k→j</em> — tức là đúng <strong>1 con đường độ dài 2</strong> đi qua trạm trung gian <code>k</code>! Cộng hết mọi <code>k</code> ra tổng số đường đi độ dài 2. Nhân tiếp với <code>A</code> ra <code>A<sup>3</sup></code> (độ dài 3), ..., <code>A<sup>d</sup></code> (độ dài <code>d</code>)!</li>
-      <li><strong>Thuật toán Warshall xây dựng Ma trận đường đi <code>P</code> (có đường độ dài BẤT KỲ ≥ 1 hay không):</strong>
-        <br>Thay vì tính nhiều lũy thừa, ta lần lượt cho phép đi nhờ qua đỉnh trung gian <code>k = 1, 2, ..., n</code>. Nếu đỉnh <code>i</code> đi được tới <code>k</code> (<code>P[i][k] == 1</code>), thì mọi nơi mà <code>k</code> đi tới được (hàng <code>k</code>), đỉnh <code>i</code> cũng sẽ đi tới được nhờ đi vòng qua <code>k</code>!
-        <br><strong>→ Mẹo chạy tay siêu nhanh:</strong> Ở bước <code>k</code>, soi cột <code>k</code>; hàng <code>i</code> nào có số <code>1</code> thì lấy <strong>Hàng i = Hàng i OR Hàng k</strong>!</li>
-      <li><strong>Thuật toán Dijkstra — Bảng chuẩn ET2100 <code>(d, p, k)</code>:</strong>
-        <br><em>Tại sao mỗi bước lại dám chốt cứng (<code>k = T</code>) đỉnh <code>u</code> có <code>d[u]</code> nhỏ nhất?</em> Vì mọi cạnh đều có trọng số <strong>không âm (w ≥ 0)</strong>! Bất kỳ đường vòng nào đi qua một đỉnh chưa chốt khác <code>x</code> đều đã có sẵn <code>d[x] ≥ d[u]</code>, cộng thêm cạnh tiếp theo (≥ 0) thì <em>không thể nào ngắn hơn <code>d[u]</code></em>! Do đó <code>d[u]</code> chắc chắn đã tối ưu vĩnh viễn → ta chốt <code>k[u] = T</code> rồi dùng <code>u</code> để thử rút ngắn đường tới các hàng xóm chưa chốt của <code>u</code> (nếu <code>d[u] + w(u,v) &lt; d[v]</code> thì cập nhật cả <code>d[v]</code> VÀ <code>p[v] = u</code>!).</li>
-    </ul>
-    ${SVG_TOPO_DIJKSTRA}
+    <p><strong>Cách lập bảng Prim (loang dần từ đỉnh <code>A</code>):</strong> Mỗi bước liệt kê mọi cạnh nối từ <em>vùng đã phủ</em> ra <em>đỉnh bên ngoài</em>, rồi nhặt cạnh rẻ nhất kéo đỉnh đó vào vùng:</p>
+    <div class="table-scroll">
+      <table class="dsa-table full-width compact">
+        <thead>
+          <tr><th>Bước</th><th class="left">Tập đỉnh đã phủ (V<sub>T</sub>)</th><th class="left">Các cạnh nối từ V<sub>T</sub> ra đỉnh ngoài</th><th>Chọn cạnh rẻ nhất</th><th>Tổng trọng số</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td class="left">{A}</td><td class="left">A–B(2), A–D(4)</td><td class="fixed-cell">A–B (2) → thêm B</td><td>2</td></tr>
+          <tr><td>2</td><td class="left">{A, B}</td><td class="left"><strong>B–C(1)</strong>, A–D(4), B–D(5)</td><td class="fixed-cell">B–C (1) → thêm C</td><td>3</td></tr>
+          <tr><td>3</td><td class="left">{A, B, C}</td><td class="left"><strong>C–D(3)</strong>, A–D(4), B–D(5)</td><td class="fixed-cell">C–D (3) → thêm D</td><td>6</td></tr>
+          <tr><td>4</td><td class="left">{A, B, C, D}</td><td class="left"><strong>D–E(2)</strong></td><td class="fixed-cell">D–E (2) → thêm E</td><td class="fixed-cell"><strong>8 (Đủ 5 đỉnh!)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>4. Sắp xếp Topo (Thuật toán Kahn) — Cách kẻ bảng đếm bán bậc vào <code>deg<sup>-</sup></code></h4>
+    <p><strong>Hình dung:</strong> Xếp lịch học các môn có điều kiện tiên quyết (mũi tên <code>u → v</code> nghĩa là phải học <code>u</code> trước <code>v</code>). Môn nào có <strong><code>deg<sup>-</sup> = 0</code></strong> (không bị mũi tên nào chĩa vào) thì học trước, học xong xóa nó đi rồi trừ 1 ở các môn đứng sau nó:</p>
+    ${SVG_TOPO_KAHN}
+    <div class="table-scroll">
+      <table class="dsa-table full-width compact">
+        <thead>
+          <tr><th>Bước</th><th>Xóa đỉnh</th><th>deg<sup>-</sup>(1)</th><th>deg<sup>-</sup>(2)</th><th>deg<sup>-</sup>(3)</th><th>deg<sup>-</sup>(4)</th><th>deg<sup>-</sup>(5)</th><th>deg<sup>-</sup>(6)</th><th>Hàng đợi Q</th><th class="left">Kết quả Topo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Khởi tạo</td><td class="muted-cell">—</td><td class="hl-cell">0</td><td>1</td><td>1</td><td>2</td><td>1</td><td>2</td><td><code>[1]</code></td><td class="left">(rỗng)</td></tr>
+          <tr><td>1</td><td class="fixed-cell"><strong>1</strong> (trỏ 2,3)</td><td class="muted-cell">—</td><td class="warn-cell">0</td><td class="warn-cell">0</td><td>2</td><td>1</td><td>2</td><td><code>[2, 3]</code></td><td class="left">1</td></tr>
+          <tr><td>2</td><td class="fixed-cell"><strong>2</strong> (trỏ 4)</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td>0</td><td class="warn-cell">1</td><td>1</td><td>2</td><td><code>[3]</code></td><td class="left">1, 2</td></tr>
+          <tr><td>3</td><td class="fixed-cell"><strong>3</strong> (trỏ 4,5)</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="warn-cell">0</td><td class="warn-cell">0</td><td>2</td><td><code>[4, 5]</code></td><td class="left">1, 2, 3</td></tr>
+          <tr><td>4</td><td class="fixed-cell"><strong>4</strong> (trỏ 6)</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td>0</td><td class="warn-cell">1</td><td><code>[5]</code></td><td class="left">1, 2, 3, 4</td></tr>
+          <tr><td>5</td><td class="fixed-cell"><strong>5</strong> (trỏ 6)</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="warn-cell">0</td><td><code>[6]</code></td><td class="left">1, 2, 3, 4, 5</td></tr>
+          <tr><td>6</td><td class="fixed-cell"><strong>6</strong></td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td><code>[]</code></td><td class="left"><strong>1, 2, 3, 4, 5, 6</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Lưu ý:</em> Nếu đang chạy mà <code>Q</code> rỗng trong khi vẫn còn đỉnh chưa xóa (không có đỉnh nào tụt về <code>0</code>) → đồ thị <strong>có chu trình</strong> → <strong>KHÔNG có thứ tự Topo</strong>!</p>
+
+    <h4>5. Ma trận đường đi <code>P</code> (Warshall) &amp; Đếm đường độ dài <code>d</code> (<code>A<sup>d</sup></code>)</h4>
+    <p>Đừng nhầm 2 câu hỏi này: <strong>Warshall <code>P</code></strong> hỏi <em>"Có đi được từ i → j (qua bao nhiêu cạnh cũng được) không?"</em>, còn <strong>lũy thừa <code>A<sup>d</sup></code></strong> hỏi <em>"Có mấy đường đi từ i → j dùng ĐÚNG <code>d</code> cạnh?"</em></p>
+    ${SVG_WARSHALL_DEMO}
+    <div class="step-guide">
+      <div class="step-guide-title">Công thức bấm tay Warshall trong 30 giây (không cần học thuộc vòng for!):</div>
+      <ol>
+        <li>Chép nguyên ma trận đỉnh kề <code>A</code> làm bảng khởi đầu <code>P<sup>(0)</sup></code>.</li>
+        <li>Cho <code>k</code> chạy lần lượt từ <code>1 → n</code> (ứng với việc cho phép đi nhờ qua đỉnh trung gian <code>k</code>):
+          <br>• <strong>Soi CỘT <code>k</code></strong> xem những hàng <code>i</code> nào đang có số <code>1</code> (tức là đỉnh <code>i</code> đi tới được <code>k</code>).
+          <br>• Với mỗi hàng <code>i</code> tìm được, cập nhật: <strong><code>Hàng i = Hàng i OR Hàng k</code></strong> (hễ ô nào trên Hàng <code>k</code> là <code>1</code> thì chép số <code>1</code> lên Hàng <code>i</code> ở đúng cột đó!).</li>
+        <li>Ví dụ ở hình trên: tại <code>k = 2</code>, cột 2 chỉ có số <code>1</code> ở <strong>Hàng 1</strong> → lấy <code>Hàng 1 [0,1,0,0] OR Hàng 2 [0,0,1,1] = [0,1,1,1]</code> → xuất hiện ngay đường <code>1→3</code> và <code>1→4</code>!</li>
+      </ol>
+    </div>
+    <p><strong>Còn nhân ma trận <code>A<sup>2</sup></code> (độ dài đúng bằng 2):</strong> Lấy <strong>Hàng <code>i</code> nhân vô hướng với Cột <code>j</code></strong> như đại số tuyến tính: <code>(A<sup>2</sup>)[1][4] = 0·0 + 1·1 + 0·1 + 0·0 = 1</code> → có đúng <strong>1 đường độ dài 2</strong> từ <code>1 → 4</code> (chính là <code>1 → 2 → 4</code>)! Nhân tiếp <code>A<sup>3</sup> = A<sup>2</sup> × A</code> ra số đường đi độ dài 3.</p>
+
+    <h4>6. Cầm tay chỉ việc lập bảng Dijkstra <code>(d, p, k)</code> chuẩn ET2100 Bách Khoa (RẤT HAY THI!)</h4>
+    <p>Hãy xem <strong>đồ thị nhỏ 4 đỉnh <code>A, B, C, D</code></strong> dưới đây. Ta cần tìm đường đi ngắn nhất từ <strong><code>A</code></strong> tới tất cả các đỉnh còn lại bằng bảng 3 cột <code>(d, p, k)</code> cho mỗi đỉnh:</p>
+    ${SVG_DIJKSTRA_4NODE}
+
+    <div class="table-legend">
+      <span class="table-legend-item"><span class="legend-swatch fixed"></span><strong>Ô xanh lá:</strong> Đỉnh vừa được chốt cứng (<code>k = T</code>) ở bước này</span>
+      <span class="table-legend-item"><span class="legend-swatch warn"></span><strong>Ô vàng:</strong> Giá trị <code>(d, p)</code> vừa được cập nhật ngắn hơn!</span>
+      <span class="table-legend-item"><span class="legend-swatch"></span><strong>Dấu <code>—</code>:</strong> Đỉnh đã chốt ở bước trước → để trống, không xét nữa</span>
+    </div>
+
+    <div class="table-scroll">
+      <table class="dsa-table full-width compact">
+        <thead>
+          <tr>
+            <th rowspan="2">Bước</th>
+            <th colspan="3">Đỉnh A</th>
+            <th colspan="3">Đỉnh B</th>
+            <th colspan="3">Đỉnh C</th>
+            <th colspan="3">Đỉnh D</th>
+          </tr>
+          <tr>
+            <th>d</th><th>p</th><th>k</th>
+            <th>d</th><th>p</th><th>k</th>
+            <th>d</th><th>p</th><th>k</th>
+            <th>d</th><th>p</th><th>k</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Khởi tạo</th>
+            <td class="hl-cell">0</td><td>-</td><td>F</td>
+            <td>∞</td><td>-</td><td>F</td>
+            <td>∞</td><td>-</td><td>F</td>
+            <td>∞</td><td>-</td><td>F</td>
+          </tr>
+          <tr>
+            <th>Bước 1<br><small>(Chốt A)</small></th>
+            <td class="fixed-cell">0</td><td class="fixed-cell">-</td><td class="fixed-cell">T</td>
+            <td class="warn-cell">2</td><td class="warn-cell">A</td><td>F</td>
+            <td class="warn-cell">5</td><td class="warn-cell">A</td><td>F</td>
+            <td>∞</td><td>-</td><td>F</td>
+          </tr>
+          <tr>
+            <th>Bước 2<br><small>(Chốt B)</small></th>
+            <td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td>
+            <td class="fixed-cell">2</td><td class="fixed-cell">A</td><td class="fixed-cell">T</td>
+            <td class="warn-cell">3</td><td class="warn-cell">B</td><td>F</td>
+            <td class="warn-cell">8</td><td class="warn-cell">B</td><td>F</td>
+          </tr>
+          <tr>
+            <th>Bước 3<br><small>(Chốt C)</small></th>
+            <td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td>
+            <td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td>
+            <td class="fixed-cell">3</td><td class="fixed-cell">B</td><td class="fixed-cell">T</td>
+            <td class="warn-cell">6</td><td class="warn-cell">C</td><td>F</td>
+          </tr>
+          <tr>
+            <th>Bước 4<br><small>(Chốt D)</small></th>
+            <td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td>
+            <td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td>
+            <td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td>
+            <td class="fixed-cell">6</td><td class="fixed-cell">C</td><td class="fixed-cell">T</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="step-guide">
+      <div class="step-guide-title">Đọc từng dòng để hiểu 100% cách điền bảng Dijkstra bằng tay:</div>
+      <ol>
+        <li><strong>Dòng Khởi tạo (luôn giống nhau mọi bài!):</strong> Đỉnh xuất phát <strong><code>A</code></strong> điền <code>(0, -, F)</code>; tất cả đỉnh khác điền <code>(∞, -, F)</code>.</li>
+        <li><strong>Bước 1:</strong> So tất cả đỉnh còn <code>k = F</code> ở dòng trên: nhỏ nhất là <strong><code>A (d = 0)</code></strong> → đổi <code>A</code> thành <code>(0, -, T)</code> (tô xanh!). Giờ nhìn các hàng xóm nối trực tiếp với <code>A</code>:
+          <br>• Tới <code>B</code>: <code>0 + 2 = 2 &lt; ∞</code> → điền <code>(2, A, F)</code>.
+          <br>• Tới <code>C</code>: <code>0 + 5 = 5 &lt; ∞</code> → điền <code>(5, A, F)</code>.
+          <br>• <code>D</code> không nối với <code>A</code> → chép y nguyên <code>(∞, -, F)</code> xuống.</li>
+        <li><strong>Bước 2:</strong> Bỏ trống cột <code>A</code> (vì đã <code>T</code>!). So các đỉnh còn <code>F</code>: <code>B=2, C=5, D=∞</code> → nhỏ nhất là <strong><code>B (d = 2)</code></strong> → chốt <code>B</code> thành <code>(2, A, T)</code>. Xét các hàng xóm còn <code>F</code> của <code>B</code>:
+          <br>• Tới <code>C</code> (cạnh <code>w=1</code>): đi qua <code>B</code> tốn <code>2 + 1 = 3</code>, <strong>rẻ hơn số cũ <code>5</code></strong> → <strong>GHI ĐÈ</strong> <code>(5, A)</code> thành <code>(3, B, F)</code>!
+          <br>• Tới <code>D</code> (cạnh <code>w=6</code>): <code>2 + 6 = 8 &lt; ∞</code> → điền <code>(8, B, F)</code>.</li>
+        <li><strong>Bước 3:</strong> Bỏ trống <code>A, B</code>. So <code>C=3</code> và <code>D=8</code> → nhỏ nhất là <strong><code>C (d = 3)</code></strong> → chốt <code>C</code> thành <code>(3, B, T)</code>. Hàng xóm còn <code>F</code> của <code>C</code> là <code>D (w=3)</code>:
+          <br>• Đi qua <code>C</code> tốn <code>3 + 3 = 6</code>, <strong>rẻ hơn số cũ <code>8</code></strong> → <strong>GHI ĐÈ</strong> <code>(8, B)</code> thành <code>(6, C, F)</code>!</li>
+        <li><strong>Bước 4:</strong> Còn mỗi <code>D (d = 6)</code> → chốt <code>D</code> thành <code>(6, C, T)</code> → Hết đỉnh <code>F</code>, kết thúc!</li>
+        <li><strong>Cách đọc kết quả đường đi từ bảng (lần ngược theo cột <code>p</code> ở các ô xanh đã chốt):</strong>
+          <br>• Muốn tìm đường <code>A → D</code>: ô chốt <code>D</code> ghi <code>d = 6, p = C</code> ← ô chốt <code>C</code> ghi <code>p = B</code> ← ô chốt <code>B</code> ghi <code>p = A</code> → Đọc ngược lại thành: <strong><code>A → B → C → D</code> (tổng khoảng cách = 6)</strong>!
+          <br><em>(Khi đã quen cách lập bảng 4 đỉnh này, bấm nút <strong>"Luyện Tự luận"</strong> bên dưới để thử sức ngay bài Dijkstra 6 đỉnh đề ET2100 thật!)</em></li>
+      </ol>
+    </div>
   `,
   traps: `
     <ul>
-      <li><strong>Khi nào Dijkstra SAI?</strong> Khi đồ thị có <strong>cạnh trọng số âm</strong> (vì lý luận "đi vòng chỉ làm dài thêm" bị phá vỡ → lúc đó phải dùng Bellman-Ford).</li>
-      <li><strong>Nhầm "Độ dài đường đi" với "Trọng số đường đi":</strong> Đề cương ghi rõ <em>Độ dài đường đi = số lượng cung trên đường đi</em> (để phân biệt với bài ma trận <code>A<sup>d</sup></code>), còn Dijkstra tìm tổng trọng số nhỏ nhất!</li>
-      <li><strong>Lỗi lập bảng Dijkstra <code>(d, p, k)</code>:</strong> Đỉnh nào đã chuyển <code>k = T</code> ở bước trước thì các dòng sau để trống (không cập nhật lại nữa!), và nhớ đổi luôn cột <code>p</code> mỗi khi giảm được cột <code>d</code>!</li>
+      <li><strong>Khi nào Dijkstra SAI?</strong> Khi đồ thị có <strong>cạnh trọng số âm</strong> (vì giả thuyết "đi vòng qua đỉnh khác chỉ làm tổng dài thêm" bị phá vỡ → khi có cạnh âm phải dùng Bellman-Ford).</li>
+      <li><strong>Nhầm "Độ dài đường đi" với "Trọng số đường đi":</strong> Đề cương ghi rõ <em>Độ dài đường đi = số lượng cung trên đường đi</em> (dùng cho bài ma trận <code>A<sup>d</sup></code>), còn Dijkstra tìm tổng trọng số nhỏ nhất!</li>
+      <li><strong>3 lỗi mất điểm oan khi lập bảng Dijkstra <code>(d, p, k)</code>:</strong> (1) Quên bỏ trống cột của đỉnh đã chốt <code>k = T</code> ở các dòng sau; (2) Cập nhật giảm <code>d</code> nhưng quên đổi luôn đỉnh đi trước <code>p</code>; (3) Ghi nhầm kết quả đường đi bị ngược chiều thay vì đảo lại từ đỉnh xuất phát!</li>
     </ul>
   `,
   summaryHtml: `
     <table class="dsa-table full-width">
-      <thead><tr><th class="left">Bài toán đồ thị</th><th>Thuật toán / Công cụ</th><th class="left">Điều kiện &amp; Lưu ý vàng</th></tr></thead>
+      <thead><tr><th class="left">Bài toán đồ thị</th><th>Thuật toán / Mẫu bảng</th><th class="left">Quy tắc nhớ nhanh 1 dòng</th></tr></thead>
       <tbody>
-        <tr><td class="left">Duyệt rộng / sâu</td><td>BFS (Queue) / DFS (Stack)</td><td class="left">O(V+E) với DS kề; O(V<sup>2</sup>) với ma trận kề</td></tr>
-        <tr><td class="left">Cây khung cực tiểu</td><td>Kruskal / Prim</td><td class="left">Đồ thị vô hướng liên thông; kết quả đúng n - 1 cạnh</td></tr>
-        <tr><td class="left">Thứ tự Topo</td><td>Kahn (xóa deg<sup>-</sup> = 0)</td><td class="left">Chỉ tồn tại với đồ thị có hướng KHÔNG chu trình (DAG)</td></tr>
-        <tr><td class="left">Có đường đi i → j?</td><td>Ma trận đường đi P (Warshall)</td><td class="left">Tra <code>P[i][j] == 1</code></td></tr>
-        <tr><td class="left">Đường đi độ dài đúng d?</td><td>Ma trận lũy thừa A<sup>d</sup></td><td class="left">Tra <code>A<sup>d</sup>[i][j] &gt; 0</code> (nhân thường ra số đường!)</td></tr>
-        <tr><td class="left">Đường ngắn nhất từ 1 đỉnh</td><td>Dijkstra bảng (d, p, k)</td><td class="left">Trọng số không âm (w ≥ 0); truy vết ngược theo mảng <code>p</code></td></tr>
+        <tr><td class="left">Duyệt rộng / sâu</td><td>BFS (Queue) / DFS (Stack)</td><td class="left">BFS lấy đầu hàng đợi (loang lớp); DFS nhảy sâu kịch đường rồi lùi</td></tr>
+        <tr><td class="left">Cây khung cực tiểu</td><td>Bảng Kruskal / Bảng Prim</td><td class="left">Kruskal xếp cạnh tăng dần tránh chu trình; Prim loang cầu rẻ nhất từ 1 đỉnh (đủ n-1 cạnh)</td></tr>
+        <tr><td class="left">Thứ tự Topo</td><td>Bảng Kahn (đếm <code>deg<sup>-</sup></code>)</td><td class="left">Xóa dần đỉnh có <code>deg<sup>-</sup> = 0</code> rồi trừ 1 ở hàng xóm (chỉ tồn tại với DAG)</td></tr>
+        <tr><td class="left">Có đường đi i → j?</td><td>Ma trận <code>P</code> (Warshall)</td><td class="left">k = 1..n: soi CỘT k, dòng nào có 1 thì lấy Hàng i = Hàng i OR Hàng k</td></tr>
+        <tr><td class="left">Đường đi độ dài đúng d?</td><td>Ma trận lũy thừa <code>A<sup>d</sup></code></td><td class="left">Nhân ma trận thường (Hàng × Cột); ô <code>A<sup>d</sup>[i][j]</code> là số đường độ dài đúng d</td></tr>
+        <tr><td class="left">Đường ngắn nhất từ 1 đỉnh</td><td>Bảng Dijkstra <code>(d, p, k)</code></td><td class="left">w ≥ 0; mỗi bước chọn d nhỏ nhất (k=F) → chốt T → thư giãn hàng xóm → lần ngược p</td></tr>
       </tbody>
     </table>
   `
